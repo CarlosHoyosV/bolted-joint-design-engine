@@ -1,0 +1,61 @@
+{
+  "solver": "CalculiX 2.x + Gmsh C3D10 (Level 3 Nonlinear Contact + Calibrated Thermal Preload)",
+  "modeling_choices": {
+    "preload_method": "Calibrated thermal contraction on unthreaded shank z=12..36 (dT=-243.79 C, Fi=19837.3 N)",
+    "interface_z18": "*CONTACT PAIR, TYPE=SURFACE TO SURFACE (linear penalty 1e6 N/mm^3, mu=0.15)",
+    "head_and_nut": "*TIE at bearing annuli (z=36.0 mm and z=0.0 mm)",
+    "loading_and_support": "Uniform axial load/support on plate faces outside head/nut (r >= 10.5 mm)",
+    "total_nodes": 9105,
+    "total_elements_c3d10": 4845
+  },
+  "effective_stiffness_constant_C_nl": 0.01111,
+  "bolt_load_at_service_4500N": 19887.3,
+  "clamping_force_at_service_4500N": 15387.3,
+  "vm_threaded_preload_MPa": 346.07,
+  "vm_threaded_service_4500N_MPa": 346.93,
+  "vm_threaded_overload_18000N_MPa": 357.16,
+  "load_separation_curve": [
+    {
+      "P_N": 0.0,
+      "Fb_N": 19837.3,
+      "Fb_stress_check_N": 20752.2,
+      "Fm_contact_N": 19837.3
+    },
+    {
+      "P_N": 4500.0,
+      "Fb_N": 19887.3,
+      "Fb_stress_check_N": 20803.3,
+      "Fm_contact_N": 15387.3
+    },
+    {
+      "P_N": 9000.0,
+      "Fb_N": 19981.1,
+      "Fb_stress_check_N": 20898.7,
+      "Fm_contact_N": 10981.1
+    },
+    {
+      "P_N": 13500.0,
+      "Fb_N": 20154.5,
+      "Fb_stress_check_N": 21074.2,
+      "Fm_contact_N": 6654.5
+    },
+    {
+      "P_N": 18000.0,
+      "Fb_N": 20484.7,
+      "Fb_stress_check_N": 21407.4,
+      "Fm_contact_N": 2484.7
+    },
+    {
+      "P_N": 22500.0,
+      "Fb_N": 22570.1,
+      "Fb_stress_check_N": 23494.7,
+      "Fm_contact_N": 70.1
+    },
+    {
+      "P_N": 27000.0,
+      "Fb_N": 27006.1,
+      "Fb_stress_check_N": 27933.3,
+      "Fm_contact_N": 6.1
+    }
+  ]
+}
