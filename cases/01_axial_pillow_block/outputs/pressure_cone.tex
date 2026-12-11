@@ -1,0 +1,35 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usepackage{siunitx}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Clamped Member Block
+  \draw[thick, fill=gray!8] (-5.120,-5.760) rectangle (5.120,0);
+
+  % Rotscher Pressure-Cone Frusta (30 deg)
+  \filldraw[fill=cyan!22, draw=cyan!60!black, thick] (-1.200,-0.000) -- (-0.800,-0.000) -- (-0.800,-0.320) -- (-1.385,-0.320) -- cycle;
+  \filldraw[fill=cyan!22, draw=cyan!60!black, thick] (0.800,-0.000) -- (1.200,-0.000) -- (1.385,-0.320) -- (0.800,-0.320) -- cycle;
+  \filldraw[fill=cyan!22, draw=cyan!60!black, thick] (-1.385,-0.320) -- (-0.800,-0.320) -- (-0.800,-2.880) -- (-2.863,-2.880) -- cycle;
+  \filldraw[fill=cyan!22, draw=cyan!60!black, thick] (0.800,-0.320) -- (1.385,-0.320) -- (2.863,-2.880) -- (0.800,-2.880) -- cycle;
+  \filldraw[fill=blue!15, draw=cyan!60!black, thick] (-2.863,-2.880) -- (-0.800,-2.880) -- (-0.800,-5.440) -- (-1.385,-5.440) -- cycle;
+  \filldraw[fill=blue!15, draw=cyan!60!black, thick] (0.800,-2.880) -- (2.863,-2.880) -- (1.385,-5.440) -- (0.800,-5.440) -- cycle;
+  \filldraw[fill=blue!15, draw=cyan!60!black, thick] (-1.385,-5.440) -- (-0.800,-5.440) -- (-0.800,-5.760) -- (-1.200,-5.760) -- cycle;
+  \filldraw[fill=blue!15, draw=cyan!60!black, thick] (0.800,-5.440) -- (1.385,-5.440) -- (1.200,-5.760) -- (0.800,-5.760) -- cycle;
+
+  % Center Bore
+  \draw[thick, fill=white] (-0.800,-5.760) rectangle (0.800,0);
+
+  % Midplane and Centerline
+  \draw[dashed, red!75!black, thick] (-5.620,-2.880) -- (5.620,-2.880) node[right] {$l/2$};
+  \draw[dash dot, thick] (0,-6.260) -- (0,0.6);
+
+  % Principal Dimensions
+  \draw[<->] (-1.200,0.45) -- (1.200,0.45) node[midway, above] {$d_w = \SI{15.0}{\milli\meter}$};
+  \draw[<->] (-2.863,-6.210) -- (2.863,-6.210) node[midway, below] {$D_{\text{mid}} = \SI{35.78}{\milli\meter}$};
+  \draw[thin, dashed] (1.200,0) -- (1.200,-1.2);
+  \node[right, cyan!60!black] at (1.350,-0.9) {$\alpha = \SI{30}{\degree}$};
+\end{tikzpicture}
+\end{document}

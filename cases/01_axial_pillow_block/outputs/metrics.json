@@ -1,0 +1,114 @@
+{
+  "case": "01_axial_pillow_block",
+  "units": "SI / NOM-008-SE-2021",
+  "inputs": {
+    "total_static_load_N": 9000.0,
+    "num_bolts": 2,
+    "load_per_bolt_P_N": 4500.0,
+    "design_factor_nd": 4.0,
+    "preload_ratio_Ki": 0.9,
+    "torque_K": 0.2,
+    "plates": [
+      {
+        "name": "Upper Housing Flange (AISI 1020)",
+        "thickness_mm": 16.0,
+        "E_MPa": 207000.0
+      },
+      {
+        "name": "Lower Support Base (AISI 1020)",
+        "thickness_mm": 16.0,
+        "E_MPa": 207000.0
+      }
+    ]
+  },
+  "recommended_fastener": {
+    "designation": "M10x1.5",
+    "property_class": "5.8",
+    "length_L_mm": 50.0,
+    "grip_l_mm": 36.0,
+    "thread_LT_mm": 26.0,
+    "unthreaded_ld_mm": 24.0,
+    "threaded_lt_mm": 12.0,
+    "At_mm2": 58.0,
+    "At_req_mm2": 47.37,
+    "Sp_MPa": 380.0,
+    "assembly_mass_g": 55.82
+  },
+  "analytical_results": {
+    "kb_N_mm": 403922.9,
+    "kb_MN_m": 403.923,
+    "km_rotscher_N_mm": 1813239.3,
+    "km_rotscher_MN_m": 1813.239,
+    "km_juvinall_N_mm": 2460198.95,
+    "km_juvinall_MN_m": 2460.199,
+    "stiffness_constant_C": 0.18218,
+    "preload_Fi_N": 19836.0,
+    "torque_T_Nm": 39.67,
+    "bolt_load_Fb_N": 20655.8,
+    "member_load_Fm_N": 16155.8,
+    "n_static_area": 4.898,
+    "n_p": 1.067,
+    "n_L": 2.688,
+    "n_0": 5.39,
+    "bolt_stress_service_MPa": 356.13,
+    "bolt_stress_overload_MPa": 310.34
+  },
+  "selector_summary": {
+    "total_evaluated": 46,
+    "total_passed": 38,
+    "total_rejected": 8
+  },
+  "diagrams": {
+    "section_view": {
+      "svg": "section_view.svg",
+      "tex": "section_view.tex",
+      "pdf": "section_view.pdf"
+    },
+    "pressure_cone": {
+      "svg": "pressure_cone.svg",
+      "tex": "pressure_cone.tex",
+      "pdf": "pressure_cone.pdf"
+    }
+  },
+  "cad_export": {
+    "fcstd": "pillow_block_joint.FCStd",
+    "step": "pillow_block_joint.step",
+    "stl": "pillow_block_joint.stl",
+    "dxf": "pillow_block_joint.dxf",
+    "solid_count": 10,
+    "stl_facets": 3152,
+    "total_volume_cm3": 257.64,
+    "total_mass_kg": 2.023,
+    "bounding_box_mm": {
+      "x": 130.0,
+      "y": 60.0,
+      "z": 56.4
+    }
+  },
+  "fea_elastic": {
+    "solver": "CalculiX 2.x + Gmsh C3D10 (Level 1 Elastic)",
+    "test_load_N": 4500.0,
+    "bolt_submodel": {
+      "node_count": 2210,
+      "element_count": 1162,
+      "uz_top_mean_mm": 0.011412,
+      "kb_fea_N_mm": 394319.9,
+      "kb_fea_MN_m": 394.32,
+      "vm_threaded_service_MPa": 76.93,
+      "vm_threaded_overload_4x_MPa": 307.72
+    },
+    "member_submodel": {
+      "node_count": 10222,
+      "element_count": 6192,
+      "annulus_loaded_nodes": 36,
+      "uz_annulus_mean_mm": 0.002755,
+      "km_fea_N_mm": 1633193.1,
+      "km_fea_MN_m": 1633.193
+    },
+    "comparison_vs_analytical": {
+      "kb_diff_pct": -2.38,
+      "km_diff_pct": -9.93,
+      "C_fea": 0.19448
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "cad_export": {
+    "fcstd": "pillow_block_joint.FCStd",
+    "step": "pillow_block_joint.step",
+    "stl": "pillow_block_joint.stl",
+    "dxf": "pillow_block_joint.dxf",
+    "solid_count": 10,
+    "stl_facets": 3152,
+    "total_volume_cm3": 257.64,
+    "total_mass_kg": 2.023,
+    "bounding_box_mm": {
+      "x": 130.0,
+      "y": 60.0,
+      "z": 56.4
+    }
+  },
+  "fea_elastic": {
+    "solver": "CalculiX 2.x + Gmsh C3D10 (Level 1 Elastic)",
+    "test_load_N": 4500.0,
+    "bolt_submodel": {
+      "node_count": 2210,
+      "element_count": 1162,
+      "uz_top_mean_mm": 0.011412,
+      "kb_fea_N_mm": 394319.9,
+      "kb_fea_MN_m": 394.32,
+      "vm_threaded_service_MPa": 76.93,
+      "vm_threaded_overload_4x_MPa": 307.72
+    },
+    "member_submodel": {
+      "node_count": 10222,
+      "element_count": 6192,
+      "annulus_loaded_nodes": 36,
+      "uz_annulus_mean_mm": 0.002755,
+      "km_fea_N_mm": 1633193.1,
+      "km_fea_MN_m": 1633.193
+    },
+    "comparison_vs_analytical": {
+      "kb_diff_pct": -2.38,
+      "km_diff_pct": -9.93,
+      "C_fea": 0.19448
+    }
+  }
+}

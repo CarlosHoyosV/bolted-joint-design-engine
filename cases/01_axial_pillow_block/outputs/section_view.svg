@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" width="940" height="560">
+  <defs>
+    <pattern id="hatchA" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.1"/>
+    </pattern>
+    <pattern id="hatchB" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0F172A"/>
+    </marker>
+    <marker id="loadArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <rect width="940" height="560" fill="#FFFFFF"/>
+  <text x="32" y="34" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">Parametric Sectioned View — Axial Bolted Joint (M10x1.5 Class 5.8)</text>
+  <text x="32" y="54" fill="#475569" font-family="Consolas, monospace" font-size="12">ISO 4014 / ISO 4032 / ISO 7089 | Grip l = 36.0 mm | Service P = 4.50 kN | Preload Fi = 19.84 kN</text>
+
+  <rect x="59.0" y="152.4" width="151.9" height="99.2" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.4"/><rect x="59.0" y="152.4" width="151.9" height="99.2" fill="url(#hatchA)" stroke="none"/><rect x="279.1" y="152.4" width="151.9" height="99.2" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.4"/><rect x="279.1" y="152.4" width="151.9" height="99.2" fill="url(#hatchA)" stroke="none"/><rect x="59.0" y="251.6" width="151.9" height="99.2" fill="#DCE5EE" stroke="#0F172A" stroke-width="1.4"/><rect x="59.0" y="251.6" width="151.9" height="99.2" fill="url(#hatchB)" stroke="none"/><rect x="279.1" y="251.6" width="151.9" height="99.2" fill="#DCE5EE" stroke="#0F172A" stroke-width="1.4"/><rect x="279.1" y="251.6" width="151.9" height="99.2" fill="url(#hatchB)" stroke="none"/>
+  <rect x="183.0" y="140.0" width="27.9" height="12.4" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4"/><rect x="279.1" y="140.0" width="27.9" height="12.4" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4"/><rect x="183.0" y="350.8" width="27.9" height="12.4" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4"/><rect x="279.1" y="350.8" width="27.9" height="12.4" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4"/>
+
+  <!-- Bolt Head -->
+  <rect x="195.4" y="100.3" width="99.2" height="39.7" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.0"/>
+  <line x1="220.2" y1="100.3" x2="220.2" y2="140.0" stroke="#0369A1" stroke-width="0.9"/>
+  <line x1="269.8" y1="100.3" x2="269.8" y2="140.0" stroke="#0369A1" stroke-width="0.9"/>
+
+  <!-- Bolt Shank & Thread -->
+  <rect x="214.0" y="140.0" width="62.0" height="310.0" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.0"/>
+  <line x1="219.7" y1="288.8" x2="219.7" y2="450.0" stroke="#0284C7" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <line x1="270.3" y1="288.8" x2="270.3" y2="450.0" stroke="#0284C7" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <line x1="214.0" y1="294.4" x2="276.0" y2="294.4" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="303.7" x2="276.0" y2="303.7" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="313.0" x2="276.0" y2="313.0" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="322.3" x2="276.0" y2="322.3" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="331.6" x2="276.0" y2="331.6" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="340.9" x2="276.0" y2="340.9" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="350.2" x2="276.0" y2="350.2" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="359.5" x2="276.0" y2="359.5" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="368.8" x2="276.0" y2="368.8" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="378.1" x2="276.0" y2="378.1" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="387.4" x2="276.0" y2="387.4" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="396.7" x2="276.0" y2="396.7" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="406.0" x2="276.0" y2="406.0" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="415.3" x2="276.0" y2="415.3" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="424.6" x2="276.0" y2="424.6" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="433.9" x2="276.0" y2="433.9" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/><line x1="214.0" y1="443.2" x2="276.0" y2="443.2" stroke="#0369A1" stroke-width="0.9" stroke-opacity="0.75"/>
+
+  <!-- Hex Nut -->
+  <rect x="195.4" y="363.2" width="99.2" height="52.1" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.0"/>
+  <line x1="220.2" y1="363.2" x2="220.2" y2="415.3" stroke="#0369A1" stroke-width="0.9"/>
+  <line x1="269.8" y1="363.2" x2="269.8" y2="415.3" stroke="#0369A1" stroke-width="0.9"/>
+
+  <!-- Centerline -->
+  <line x1="245.0" y1="76.3" x2="245.0" y2="474.0" stroke="#0F172A" stroke-width="0.9" stroke-dasharray="10,4,2,4"/>
+
+  <!-- External Separating Load Vectors -->
+  <line x1="111.1" y1="152.0" x2="111.1" y2="98.0" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#loadArrow)"/>
+  <text x="97.1" y="90.0" fill="#B91C1C" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">P/2</text>
+  <line x1="378.9" y1="152.0" x2="378.9" y2="98.0" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#loadArrow)"/>
+  <text x="368.9" y="90.0" fill="#B91C1C" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">P/2</text>
+
+  <line x1="111.1" y1="351.2" x2="111.1" y2="405.2" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#loadArrow)"/>
+  <text x="97.1" y="421.2" fill="#B91C1C" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">P/2</text>
+  <line x1="378.9" y1="351.2" x2="378.9" y2="405.2" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#loadArrow)"/>
+  <text x="368.9" y="421.2" fill="#B91C1C" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">P/2</text>
+
+  <!-- Dimensions -->
+  <g stroke="#475569" stroke-width="0.9">
+    <line x1="431.0" y1="140.0" x2="587.0" y2="140.0"/>
+    <line x1="276.0" y1="288.8" x2="473.0" y2="288.8" stroke-dasharray="3,3"/>
+    <line x1="431.0" y1="363.2" x2="531.0" y2="363.2"/>
+    <line x1="276.0" y1="450.0" x2="587.0" y2="450.0"/>
+
+    <line x1="465.0" y1="142.0" x2="465.0" y2="286.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line x1="465.0" y1="290.8" x2="465.0" y2="361.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line x1="523.0" y1="142.0" x2="523.0" y2="361.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line x1="579.0" y1="142.0" x2="579.0" y2="448.0" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  </g>
+
+  <text x="471.0" y="218.4" fill="#0F172A" font-family="Consolas, monospace" font-size="11">ld=24.0</text>
+  <text x="471.0" y="330.0" fill="#0F172A" font-family="Consolas, monospace" font-size="11">lt=12.0</text>
+  <text x="529.0" y="255.6" fill="#0F172A" font-family="Consolas, monospace" font-size="11" font-weight="700">l=36.0</text>
+  <text x="585.0" y="299.0" fill="#0369A1" font-family="Consolas, monospace" font-size="11" font-weight="700">L=50.0</text>
+
+  <!-- ISO Specification Table (sharp 90-deg corners, clear of L dimension) -->
+  <rect x="685" y="95" width="230" height="248" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+  <rect x="685" y="95" width="230" height="28" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="695" y="114" fill="#0F172A" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4">JOINT PARAMETERS (SI)</text>
+  <text x="695" y="142" fill="#475569" font-family="Consolas, monospace" font-size="11">Bolt</text><text x="905" y="142" text-anchor="end" fill="#0F172A" font-family="Consolas, monospace" font-size="11">M10x1.5 x 50</text>
+  <line x1="685" y1="149" x2="915" y2="149" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="695" y="164" fill="#475569" font-family="Consolas, monospace" font-size="11">Class</text><text x="905" y="164" text-anchor="end" fill="#0F172A" font-family="Consolas, monospace" font-size="11">ISO 5.8</text>
+  <line x1="685" y1="171" x2="915" y2="171" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="695" y="186" fill="#475569" font-family="Consolas, monospace" font-size="11">At</text><text x="905" y="186" text-anchor="end" fill="#0F172A" font-family="Consolas, monospace" font-size="11">58.0 mm²</text>
+  <line x1="685" y1="193" x2="915" y2="193" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="695" y="208" fill="#475569" font-family="Consolas, monospace" font-size="11">LT</text><text x="905" y="208" text-anchor="end" fill="#0F172A" font-family="Consolas, monospace" font-size="11">26.0 mm</text>
+  <line x1="685" y1="215" x2="915" y2="215" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="695" y="230" fill="#475569" font-family="Consolas, monospace" font-size="11">dw</text><text x="905" y="230" text-anchor="end" fill="#0F172A" font-family="Consolas, monospace" font-size="11">15.0 mm</text>
+  <line x1="685" y1="237" x2="915" y2="237" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="695" y="252" fill="#475569" font-family="Consolas, monospace" font-size="11">kb</text><text x="905" y="252" text-anchor="end" fill="#0369A1" font-family="Consolas, monospace" font-size="11" font-weight="700">403.92 MN/m</text>
+  <line x1="685" y1="259" x2="915" y2="259" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="695" y="274" fill="#475569" font-family="Consolas, monospace" font-size="11">km</text><text x="905" y="274" text-anchor="end" fill="#0369A1" font-family="Consolas, monospace" font-size="11" font-weight="700">1813.24 MN/m</text>
+  <line x1="685" y1="281" x2="915" y2="281" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="695" y="296" fill="#475569" font-family="Consolas, monospace" font-size="11">Stiffness C</text><text x="905" y="296" text-anchor="end" fill="#0F172A" font-family="Consolas, monospace" font-size="11" font-weight="700">0.1822</text>
+  <line x1="685" y1="303" x2="915" y2="303" stroke="#0F172A" stroke-width="0.9"/>
+  <text x="695" y="324" fill="#0F766E" font-family="Consolas, monospace" font-size="11" font-weight="700">n_0 = 5.39 | n_p = 1.07</text>
+</svg>
