@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520">
+  <defs>
+    <pattern id="wallHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#475569" stroke-width="1.2"/>
+    </pattern>
+    <marker id="arrBlk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrBlu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0369A1"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="520" fill="#FFFFFF"/>
+  <text x="32" y="34" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">Free-Body Diagram (Elevation) — Eccentric Wall Bracket (Mode A: Pivot &amp; Tension)</text>
+  <text x="32" y="54" fill="#475569" font-family="Consolas, monospace" font-size="12">P_serv = 24.0 kN | nd = 6.0 | Design Overload P_ov = 144.0 kN | Arm L = 500 mm</text>
+
+  <!-- Fixed Wall -->
+  <rect x="130" y="95" width="60" height="360" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.4"/>
+  <rect x="130" y="95" width="60" height="360" fill="url(#wallHatch)" stroke="none"/>
+
+  <!-- Top-Shelf Bracket & Outer Diagonal Gusset -->
+  <rect x="190.0" y="134.8" width="18" height="285.2" fill="#DCE5EE" stroke="#0F172A" stroke-width="2.0"/>
+  <rect x="208.0" y="134.8" width="292.0" height="18" fill="#DCE5EE" stroke="#0F172A" stroke-width="2.0"/>
+  <polygon points="208.0,420.0 208.0,152.8 500.0,152.8" fill="#EBF1F6" fill-opacity="0.65" stroke="#475569" stroke-width="1.4"/>
+
+  <!-- Bolts D & E -->
+  <rect x="166.0" y="165.0" width="52" height="14" fill="#BAE6FD" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="154.0" y1="172.0" x2="228.0" y2="172.0" stroke="#0F172A" stroke-width="0.9" stroke-dasharray="6,3"/>
+  <rect x="166.0" y="351.0" width="52" height="14" fill="#BAE6FD" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="154.0" y1="358.0" x2="228.0" y2="358.0" stroke="#0F172A" stroke-width="0.9" stroke-dasharray="6,3"/>
+
+  <!-- Tension Vectors -->
+  <line x1="224.0" y1="172.0" x2="122.0" y2="172.0" stroke="#0369A1" stroke-width="2.6" marker-end="url(#arrBlu)"/>
+  <text x="116.0" y="164.0" text-anchor="end" fill="#0369A1" font-family="Consolas, monospace" font-size="12" font-weight="700">2 × FD = 174.55 kN</text>
+  <text x="116.0" y="184.0" text-anchor="end" fill="#0369A1" font-family="Consolas, monospace" font-size="11">(FD = 87.27 kN each)</text>
+
+  <line x1="224.0" y1="358.0" x2="156.0" y2="358.0" stroke="#0369A1" stroke-width="2.0" marker-end="url(#arrBlu)"/>
+  <text x="150.0" y="362.0" text-anchor="end" fill="#0369A1" font-family="Consolas, monospace" font-size="12" font-weight="700">FE = 21.82 kN</text>
+
+  <!-- Pivot Point A -->
+  <circle cx="190.0" cy="420.0" r="5" fill="#B91C1C"/>
+  <text x="180.0" y="440.0" text-anchor="end" fill="#B91C1C" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Pivot A (y=0)</text>
+
+  <!-- External Load Vector P_ov at top tip (centered above arrow, clear of spec table) -->
+  <line x1="500.0" y1="82.8" x2="500.0" y2="132.8" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#arrRed)"/>
+  <text x="500.0" y="70.8" text-anchor="middle" fill="#B91C1C" font-family="Consolas, monospace" font-size="12" font-weight="700">P_ov = 144 kN (P_serv = 24 kN)</text>
+
+  <!-- Dimensions -->
+  <g stroke="#475569" stroke-width="0.9">
+    <line x1="190.0" y1="455" x2="500.0" y2="455" marker-start="url(#arrBlk)" marker-end="url(#arrBlk)"/>
+    <line x1="500.0" y1="152.8" x2="500.0" y2="462" stroke-dasharray="3,3"/>
+    <line x1="236.0" y1="420.0" x2="236.0" y2="358.0" marker-start="url(#arrBlk)" marker-end="url(#arrBlk)"/>
+    <line x1="278.0" y1="420.0" x2="278.0" y2="172.0" marker-start="url(#arrBlk)" marker-end="url(#arrBlk)"/>
+  </g>
+  <text x="345.0" y="474" text-anchor="middle" fill="#0F172A" font-family="Consolas, monospace" font-size="12" font-weight="700">L = 500 mm</text>
+  <text x="242.0" y="393.0" fill="#0F172A" font-family="Consolas, monospace" font-size="11">100 mm</text>
+  <text x="284.0" y="300.0" fill="#0F172A" font-family="Consolas, monospace" font-size="11" font-weight="700">400 mm</text>
+
+  <!-- ISO Specification Table (sharp 90-deg corners) -->
+  <rect x="600" y="95" width="295" height="232" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+  <rect x="600" y="95" width="295" height="28" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="612" y="114" fill="#0F172A" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4">MODE A: FRICTION-CARRIED SHEAR</text>
+  <text x="612" y="144" fill="#475569" font-family="Consolas, monospace" font-size="11">ISO Class : 9.8 (Sp = 650 MPa)</text>
+  <line x1="600" y1="152" x2="895" y2="152" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="612" y="168" fill="#0369A1" font-family="Consolas, monospace" font-size="11">FD (ov)   : 87.27 kN</text>
+  <line x1="600" y1="176" x2="895" y2="176" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="612" y="192" fill="#0369A1" font-family="Consolas, monospace" font-size="11">At req    : 134.27 mm²</text>
+  <line x1="600" y1="200" x2="895" y2="200" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="612" y="216" fill="#0F766E" font-family="Consolas, monospace" font-size="11" font-weight="700">Optimal   : M16 (At = 157 mm²)</text>
+  <line x1="600" y1="226" x2="895" y2="226" stroke="#0F172A" stroke-width="0.9"/>
+  <text x="612" y="248" fill="#475569" font-family="Consolas, monospace" font-size="11">Retained Fi: 0.55 Sp At (μ=0.40)</text>
+  <text x="612" y="270" fill="#0F766E" font-family="Consolas, monospace" font-size="11" font-weight="700">F_fric cap.: 67.35 kN &gt; 24 kN</text>
+  <text x="612" y="298" fill="#475569" font-family="Consolas, monospace" font-size="10">See Mode B for zero-friction shear</text>
+</svg>

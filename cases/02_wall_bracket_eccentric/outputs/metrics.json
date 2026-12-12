@@ -1,0 +1,147 @@
+{
+  "case": "02_wall_bracket_eccentric",
+  "units": "SI / NOM-008-SE-2021",
+  "inputs": {
+    "service_load_N": 24000.0,
+    "design_factor_nd": 6.0,
+    "overload_N": 144000.0,
+    "arm_z_mm": 500.0,
+    "eccentricity_x_mm": 150.0,
+    "friction_mu": 0.4,
+    "target_Sp_MPa": 650.0
+  },
+  "analytical_mode_a_friction": {
+    "FD_overload_N": 87272.7,
+    "At_req_mm2": 134.27,
+    "recommended_size": "M16",
+    "recommended_grade": "9.8",
+    "friction_available_N": 67353.0
+  },
+  "analytical_mode_b_eccentric_vm": {
+    "centroid_mm": [
+      0.0,
+      300.0
+    ],
+    "sum_r2_mm2": 105000.0,
+    "critical_bolt": "D_R",
+    "V_critical_overload_N": 81496.2,
+    "F_eq_vm_overload_N": 165956.1,
+    "A_req_mm2": 255.32,
+    "d_req_mm": 18.03,
+    "recommended_commercial_size": "M16",
+    "recommended_commercial_grade": "10.9"
+  },
+  "bolt_breakdown": [
+    {
+      "label": "E",
+      "r_mm": 200.0,
+      "tension_overload_N": 21818.2,
+      "tension_service_N": 3636.4,
+      "secondary_shear_mag_N": 41142.9,
+      "resultant_shear_overload_N": 63219.7,
+      "resultant_shear_service_N": 10536.6,
+      "equivalent_vm_force_N": 111652.3
+    },
+    {
+      "label": "D_L",
+      "r_mm": 180.28,
+      "tension_overload_N": 87272.7,
+      "tension_service_N": 14545.5,
+      "secondary_shear_mag_N": 37085.7,
+      "resultant_shear_overload_N": 26778.0,
+      "resultant_shear_service_N": 4463.0,
+      "equivalent_vm_force_N": 98831.7
+    },
+    {
+      "label": "D_R",
+      "r_mm": 180.28,
+      "tension_overload_N": 87272.7,
+      "tension_service_N": 14545.5,
+      "secondary_shear_mag_N": 37085.7,
+      "resultant_shear_overload_N": 81496.2,
+      "resultant_shear_service_N": 13582.7,
+      "equivalent_vm_force_N": 165956.1
+    }
+  ],
+  "diagrams": {
+    "fbd_section": "bracket_fbd_section.svg",
+    "eccentric_shear_vectors": "eccentric_shear_vectors.svg"
+  },
+  "cad_export": {
+    "fcstd": "wall_bracket_assembly.FCStd",
+    "step": "wall_bracket_assembly.step",
+    "stl": "wall_bracket_assembly.stl",
+    "dxf": "wall_bracket_assembly.dxf",
+    "solid_count": 11,
+    "stl_facets": 2508,
+    "total_volume_cm3": 20825.4,
+    "total_mass_kg": 163.48
+  },
+  "fea_level2_elastic": {
+    "solver": "CalculiX 2.x + Gmsh C3D10 (Level 2 Linear Elastic)",
+    "service_load_N": 24000.0,
+    "node_count": 26165,
+    "element_count": 13220,
+    "bracket_tip_deflection_mm": 0.524,
+    "bolt_vm_mean_MPa": {
+      "E": 78.25,
+      "D_L": 29.3,
+      "D_R": 106.93
+    },
+    "bolt_vm_max_MPa": {
+      "E": 118.29,
+      "D_L": 51.11,
+      "D_R": 194.86
+    }
+  },
+  "fea_level3_contact_mu_040": {
+    "regime": "Mode_A_Friction_0.40",
+    "friction_mu": 0.4,
+    "total_nodes": 30727,
+    "total_elements_c3d10": 15223,
+    "calibrated_dT_C": -177.22,
+    "wall_normal_clamping_preload_N": 242535.2,
+    "wall_normal_clamping_loaded_N": 243016.8,
+    "bracket_tip_deflection_mm": 0.408,
+    "bolt_vm_mean_MPa": {
+      "E": 220.25,
+      "D_L": 227.66,
+      "D_R": 230.52
+    },
+    "bolt_vm_max_MPa": {
+      "E": 375.08,
+      "D_L": 352.43,
+      "D_R": 355.34
+    },
+    "bolt_axial_szz_mean_MPa": {
+      "E": 220.64,
+      "D_L": 228.61,
+      "D_R": 231.53
+    }
+  },
+  "fea_level3_contact_mu_001": {
+    "regime": "Mode_B_LowFriction_0.01",
+    "friction_mu": 0.01,
+    "total_nodes": 30727,
+    "total_elements_c3d10": 15223,
+    "calibrated_dT_C": -178.8,
+    "wall_normal_clamping_preload_N": 242536.8,
+    "wall_normal_clamping_loaded_N": 244145.5,
+    "bracket_tip_deflection_mm": 0.505,
+    "bolt_vm_mean_MPa": {
+      "E": 234.33,
+      "D_L": 228.99,
+      "D_R": 251.21
+    },
+    "bolt_vm_max_MPa": {
+      "E": 386.74,
+      "D_L": 353.78,
+      "D_R": 393.41
+    },
+    "bolt_axial_szz_mean_MPa": {
+      "E": 226.31,
+      "D_L": 228.43,
+      "D_R": 233.56
+    }
+  }
+}

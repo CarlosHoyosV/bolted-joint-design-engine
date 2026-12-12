@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="880" height="540">
+  <defs>
+    <marker id="arrGrn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrBlu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrBlk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0F172A"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="540" fill="#FFFFFF"/>
+  <text x="32" y="34" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">Eccentric Shear Vector Diagram (Mode B — Combined Tension &amp; Torsion)</text>
+  <text x="32" y="54" fill="#475569" font-family="Consolas, monospace" font-size="12">Centroid O(0, 300) mm | Eccentricity ex = 150 mm | Torque T = 21.60 kN·m</text>
+
+  <!-- Bracket Front Plate Outline -->
+  <rect x="90" y="95" width="340" height="380" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.4"/>
+
+  <!-- Centroid O -->
+  <circle cx="260.0" cy="250.0" r="5" fill="#0F172A"/>
+  <text x="244.0" y="242.0" fill="#0F172A" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">O</text>
+
+  <!-- Eccentric Load P_ov -->
+  <line x1="368.0" y1="220.0" x2="368.0" y2="320.0" stroke="#0F172A" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arrBlk)"/>
+  <text x="376.0" y="302.0" fill="#0F172A" font-family="Consolas, monospace" font-size="12" font-weight="700">P_ov=144 kN</text>
+  <line x1="260.0" y1="250.0" x2="368.0" y2="250.0" stroke="#475569" stroke-width="0.9" marker-start="url(#arrBlk)" marker-end="url(#arrBlk)"/>
+  <text x="314.0" y="242.0" text-anchor="middle" fill="#475569" font-family="Consolas, monospace" font-size="11">ex=150</text>
+
+  <line x1="260.0" y1="250.0" x2="260.0" y2="394.0" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/><circle cx="260.0" cy="394.0" r="11" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.0"/><text x="240.0" y="380.0" fill="#0F172A" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">E</text><line x1="260.0" y1="394.0" x2="260.0" y2="439.6" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrGrn)"/><line x1="260.0" y1="394.0" x2="220.9" y2="394.0" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arrBlu)"/><line x1="260.0" y1="394.0" x2="220.9" y2="439.6" stroke="#B91C1C" stroke-width="2.8" marker-end="url(#arrRed)"/><text x="228.9" y="443.6" fill="#B91C1C" font-family="Consolas, monospace" font-size="11" font-weight="700">V=63.2 kN</text><line x1="260.0" y1="250.0" x2="152.0" y2="178.0" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/><circle cx="152.0" cy="178.0" r="11" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.0"/><text x="132.0" y="164.0" fill="#0F172A" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">D_L</text><line x1="152.0" y1="178.0" x2="152.0" y2="223.6" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrGrn)"/><line x1="152.0" y1="178.0" x2="171.5" y2="148.7" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arrBlu)"/><line x1="152.0" y1="178.0" x2="171.5" y2="194.3" stroke="#B91C1C" stroke-width="2.8" marker-end="url(#arrRed)"/><text x="179.5" y="198.3" fill="#B91C1C" font-family="Consolas, monospace" font-size="11" font-weight="700">V=26.8 kN</text><line x1="260.0" y1="250.0" x2="368.0" y2="178.0" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/><circle cx="368.0" cy="178.0" r="11" fill="#E0F2FE" stroke="#B91C1C" stroke-width="2.0"/><text x="348.0" y="164.0" fill="#0F172A" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">D_R</text><line x1="368.0" y1="178.0" x2="368.0" y2="223.6" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrGrn)"/><line x1="368.0" y1="178.0" x2="387.5" y2="207.3" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arrBlu)"/><line x1="368.0" y1="178.0" x2="387.5" y2="252.9" stroke="#B91C1C" stroke-width="2.8" marker-end="url(#arrRed)"/><text x="395.5" y="256.9" fill="#B91C1C" font-family="Consolas, monospace" font-size="11" font-weight="700">V=81.5 kN</text>
+
+  <!-- Right Panel: Sharp 90-deg ISO Specification Table -->
+  <rect x="520" y="95" width="330" height="340" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+  <rect x="520" y="95" width="330" height="28" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="534" y="114" fill="#0F172A" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4">VECTOR BREAKDOWN &amp; VON MISES</text>
+
+  <line x1="538" y1="146" x2="570" y2="146" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="578" y="150" fill="#0F766E" font-family="Segoe UI, sans-serif" font-size="12">F' = Primary direct shear (48.0 kN)</text>
+
+  <line x1="538" y1="172" x2="570" y2="172" stroke="#0284C7" stroke-width="2.5"/>
+  <text x="578" y="176" fill="#0369A1" font-family="Segoe UI, sans-serif" font-size="12">F'' = Torsional shear (T·r / Σr²)</text>
+
+  <line x1="538" y1="198" x2="570" y2="198" stroke="#B91C1C" stroke-width="3.0"/>
+  <text x="578" y="202" fill="#B91C1C" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">V = Resultant (Critical: D_R)</text>
+
+  <line x1="538" y1="220" x2="832" y2="220" stroke="#CBD5E1"/>
+  <text x="538" y="244" fill="#475569" font-family="Consolas, monospace" font-size="11">r_D = 180.28 mm | r_E = 200.0 mm</text>
+  <text x="538" y="266" fill="#475569" font-family="Consolas, monospace" font-size="11">Σr² = 105,000 mm²</text>
+  <text x="538" y="288" fill="#0369A1" font-family="Consolas, monospace" font-size="11">FD (tension)   = 87.27 kN</text>
+  <text x="538" y="310" fill="#B91C1C" font-family="Consolas, monospace" font-size="11" font-weight="700">V_DR (shear)   = 81.50 kN</text>
+  <text x="538" y="332" fill="#0F172A" font-family="Consolas, monospace" font-size="11" font-weight="700">F_eq Von Mises = 165.96 kN</text>
+  <line x1="538" y1="348" x2="832" y2="348" stroke="#CBD5E1"/>
+  <text x="538" y="372" fill="#0F172A" font-family="Consolas, monospace" font-size="11">A_req (Sp=650) = 255.32 mm²</text>
+  <text x="538" y="394" fill="#0F172A" font-family="Consolas, monospace" font-size="11" font-weight="700">d_req minimum  = 18.03 mm</text>
+  <text x="538" y="416" fill="#0F766E" font-family="Consolas, monospace" font-size="11" font-weight="700">Commercial ISO : M16 (Class 10.9)</text>
+</svg>
