@@ -55,6 +55,15 @@ ENGINEERING_MATERIALS: dict[str, EngineeringMaterial] = {
         density_kg_m3=2700.0,
         hatch_angle_deg=-45.0,
     ),
+    "COMPRESSED_FIBER_GASKET": EngineeringMaterial(
+        key="COMPRESSED_FIBER_GASKET",
+        name="Compressed Fiber Gasket",
+        E_MPa=500.0,
+        nu=0.35,
+        Sy_MPa=40.0,
+        density_kg_m3=1800.0,
+        hatch_angle_deg=0.0,
+    ),
 }
 
 

@@ -1,0 +1,47 @@
+{
+  "case": "03_fatigue_pressure_flange",
+  "cad": {
+    "solid_count": 34,
+    "stl_facets": 10520,
+    "total_mass_kg": 11.262,
+    "files": {
+      "fcstd": "C:\\01_Antigravity\\01_Projects\\06_GitHub_Portfolio\\showcases\\bolted-joint-design-engine\\cases\\03_fatigue_pressure_flange\\outputs\\pressure_flange_assembly.FCStd",
+      "step": "C:\\01_Antigravity\\01_Projects\\06_GitHub_Portfolio\\showcases\\bolted-joint-design-engine\\cases\\03_fatigue_pressure_flange\\outputs\\pressure_flange_assembly.step",
+      "dxf": "C:\\01_Antigravity\\01_Projects\\06_GitHub_Portfolio\\showcases\\bolted-joint-design-engine\\cases\\03_fatigue_pressure_flange\\outputs\\pressure_flange_assembly.dxf",
+      "stl": "C:\\01_Antigravity\\01_Projects\\06_GitHub_Portfolio\\showcases\\bolted-joint-design-engine\\cases\\03_fatigue_pressure_flange\\outputs\\pressure_flange_assembly.stl"
+    }
+  },
+  "fea_level2_elastic": {
+    "kb_MN_m": 376.154,
+    "km_MN_m": 1713.241,
+    "C_linear": 0.18003,
+    "unpreloaded_sigma_max_MPa": 166.4,
+    "unpreloaded_sigma_a_MPa": 83.2
+  },
+  "fea_level3a_metal_to_metal": {
+    "calibrated_delta_T_C": -335.02,
+    "preload_Fi_N": 37941.2,
+    "Fm_min_N": 23989.8,
+    "Fb_max_N": 38127.0,
+    "C_nonlinear": 0.01314,
+    "sigma_min_MPa": 446.73,
+    "sigma_max_MPa": 448.94,
+    "sigma_a_MPa": 1.1,
+    "sigma_m_MPa": 447.84,
+    "nf_goodman_fea": 46.79,
+    "rf_check_N": null
+  },
+  "fea_level3b_soft_gasket": {
+    "calibrated_delta_T_C": -383.89,
+    "preload_Fi_N": 37931.7,
+    "Fm_min_N": 25273.4,
+    "Fb_max_N": 39410.5,
+    "C_nonlinear": 0.10461,
+    "sigma_min_MPa": 446.3,
+    "sigma_max_MPa": 463.9,
+    "sigma_a_MPa": 8.8,
+    "sigma_m_MPa": 455.1,
+    "nf_goodman_fea": 5.86,
+    "rf_check_N": null
+  }
+}

@@ -16,6 +16,7 @@ class ISOPropertyClass:
     Sy_MPa: float
     Sut_MPa: float
     E_MPa: float
+    Se_MPa: float
     cost_index: float
     description: str
 
@@ -33,6 +34,7 @@ ISO_PROPERTY_CLASSES: dict[str, ISOPropertyClass] = {
         Sy_MPa=240.0,
         Sut_MPa=400.0,
         E_MPa=207000.0,
+        Se_MPa=68.0,
         cost_index=1.00,
         description="Low/medium carbon steel, general non-critical structural joints",
     ),
@@ -44,6 +46,7 @@ ISO_PROPERTY_CLASSES: dict[str, ISOPropertyClass] = {
         Sy_MPa=420.0,
         Sut_MPa=520.0,
         E_MPa=207000.0,
+        Se_MPa=88.0,
         cost_index=1.15,
         description="Cold-worked low/medium carbon steel, economical static machinery joints",
     ),
@@ -55,6 +58,7 @@ ISO_PROPERTY_CLASSES: dict[str, ISOPropertyClass] = {
         Sy_MPa=660.0,
         Sut_MPa=830.0,
         E_MPa=207000.0,
+        Se_MPa=129.0,
         cost_index=1.45,
         description="Quenched & tempered medium carbon steel, standard high-strength structural",
     ),
@@ -66,6 +70,7 @@ ISO_PROPERTY_CLASSES: dict[str, ISOPropertyClass] = {
         Sy_MPa=720.0,
         Sut_MPa=900.0,
         E_MPa=207000.0,
+        Se_MPa=140.0,
         cost_index=1.60,
         description="Quenched & tempered medium carbon steel (up to M16)",
     ),
@@ -77,6 +82,7 @@ ISO_PROPERTY_CLASSES: dict[str, ISOPropertyClass] = {
         Sy_MPa=940.0,
         Sut_MPa=1040.0,
         E_MPa=207000.0,
+        Se_MPa=162.0,
         cost_index=1.95,
         description="Quenched & tempered alloy steel, heavy-duty preloaded joints",
     ),
@@ -88,6 +94,7 @@ ISO_PROPERTY_CLASSES: dict[str, ISOPropertyClass] = {
         Sy_MPa=1100.0,
         Sut_MPa=1220.0,
         E_MPa=207000.0,
+        Se_MPa=190.0,
         cost_index=2.50,
         description="Quenched & tempered alloy steel, ultra-high-strength compact joints",
     ),

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="520" fill="#FFFFFF"/>
+  <text x="40" y="34" font-size="17" font-weight="bold" fill="#0F172A">Multi-Material Pressure Flange Cross-Section (8× M12 × 1.75 Class 8.8)</text>
+  <text x="40" y="54" font-size="12" fill="#475569">AISI 1020 Steel Cover (E=207 GPa) + ASTM A48 Class 25 Gray Cast Iron Cylinder (E=100 GPa)</text>
+
+  <!-- Centerline -->
+  <line x1="340.0" y1="80" x2="340.0" y2="475" stroke="#475569" stroke-width="1" stroke-dasharray="10,4,2,4"/>
+
+  <!-- Cover Plate -->
+  <rect x="86.2" y="263.0" width="31.1" height="47.0" fill="#EBF1F6" stroke="#0F172A" stroke-width="2.0"/>
+  <rect x="149.1" y="263.0" width="381.9" height="47.0" fill="#EBF1F6" stroke="#0F172A" stroke-width="2.0"/>
+  <rect x="562.7" y="263.0" width="31.1" height="47.0" fill="#EBF1F6" stroke="#0F172A" stroke-width="2.0"/>
+
+  <!-- Cast Iron Cylinder + Flange -->
+  <polygon points="199.0,310.0 149.1,310.0 149.1,357.0 170.8,357.0 170.8,439.2 199.0,439.2" fill="#DCE5EE" stroke="#0F172A" stroke-width="2.0"/><rect x="86.2" y="310.0" width="31.1" height="47.0" fill="#DCE5EE" stroke="#0F172A" stroke-width="2.0"/>
+  <polygon points="481.0,310.0 530.9,310.0 530.9,357.0 509.2,357.0 509.2,439.2 481.0,439.2" fill="#DCE5EE" stroke="#0F172A" stroke-width="2.0"/><rect x="562.7" y="310.0" width="31.1" height="47.0" fill="#DCE5EE" stroke="#0F172A" stroke-width="2.0"/>
+
+  <!-- Rotscher Cones -->
+  <polygon points="525.6,257.1 568.0,257.1 598.5,310.0 495.1,310.0" fill="#0284C7" fill-opacity="0.14" stroke="#0369A1" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <polygon points="495.1,310.0 598.5,310.0 568.0,362.9 525.6,362.9" fill="#0284C7" fill-opacity="0.14" stroke="#0369A1" stroke-width="1.2" stroke-dasharray="5,3"/>
+
+  <!-- Bolts & Washers -->
+  <rect x="105.0" y="257.1" width="56.4" height="5.9" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4"/><rect x="105.0" y="357.0" width="56.4" height="5.9" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4"/><rect x="119.1" y="257.1" width="28.2" height="129.2" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.4"/><rect x="112.0" y="239.5" width="42.3" height="17.6" fill="#BAE6FD" stroke="#0369A1" stroke-width="1.4"/><rect x="112.0" y="362.9" width="42.3" height="25.4" fill="#BAE6FD" stroke="#0369A1" stroke-width="1.4"/><rect x="518.6" y="257.1" width="56.4" height="5.9" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4"/><rect x="518.6" y="357.0" width="56.4" height="5.9" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4"/><rect x="532.7" y="257.1" width="28.2" height="129.2" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.4"/><rect x="525.6" y="239.5" width="42.3" height="17.6" fill="#BAE6FD" stroke="#0369A1" stroke-width="1.4"/><rect x="525.6" y="362.9" width="42.3" height="25.4" fill="#BAE6FD" stroke="#0369A1" stroke-width="1.4"/>
+
+  <!-- Cyclic Pressure Arrows -->
+  <line x1="246.0" y1="375.8" x2="246.0" y2="317.1" stroke="#B91C1C" stroke-width="2.6"/><polygon points="246.0,315.1 242.0,324.1 250.0,324.1" fill="#B91C1C"/><line x1="293.0" y1="375.8" x2="293.0" y2="317.1" stroke="#B91C1C" stroke-width="2.6"/><polygon points="293.0,315.1 289.0,324.1 297.0,324.1" fill="#B91C1C"/><line x1="340.0" y1="375.8" x2="340.0" y2="317.1" stroke="#B91C1C" stroke-width="2.6"/><polygon points="340.0,315.1 336.0,324.1 344.0,324.1" fill="#B91C1C"/><line x1="387.0" y1="375.8" x2="387.0" y2="317.1" stroke="#B91C1C" stroke-width="2.6"/><polygon points="387.0,315.1 383.0,324.1 391.0,324.1" fill="#B91C1C"/><line x1="434.0" y1="375.8" x2="434.0" y2="317.1" stroke="#B91C1C" stroke-width="2.6"/><polygon points="434.0,315.1 430.0,324.1 438.0,324.1" fill="#B91C1C"/>
+  <text x="340.0" y="404.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#B91C1C">p(t) = 0..10.0 MPa</text>
+  <text x="340.0" y="434.6" font-size="11" text-anchor="middle" fill="#B91C1C">P_max = 113.10 kN total (14.14 kN/bolt)</text>
+
+  <!-- Key Dimensions -->
+  <line x1="199.0" y1="458" x2="481.0" y2="458" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="340.0" y="473" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">Di = 120 mm</text>
+
+  <line x1="133.2" y1="155" x2="546.8" y2="155" stroke="#0369A1" stroke-width="1.1"/>
+  <text x="340.0" y="148" font-size="11" font-weight="bold" text-anchor="middle" fill="#0369A1">Dbc = 176 mm (8× Ø13.5 bores)</text>
+
+  <line x1="86.2" y1="125" x2="593.8" y2="125" stroke="#0F172A" stroke-width="1.1"/>
+  <text x="340.0" y="118" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">Do = 216 mm</text>
+
+  <!-- Spec Table -->
+  <rect x="620" y="95" width="260" height="350" rx="0" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+  <rect x="620" y="95" width="260" height="28" rx="0" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="630" y="114" font-size="11" font-weight="bold" fill="#0F172A">STACK &amp; STIFFNESS SPEC</text>
+
+  <text x="632" y="144" font-size="11" font-weight="bold" fill="#0F172A">Clamped Stack (l = 45.0 mm):</text>
+  <text x="632" y="162" font-size="10.5" fill="#475569">• Top Washer ISO 7089: 2.5 mm</text>
+  <text x="632" y="179" font-size="10.5" fill="#475569">• AISI 1020 Cover: 20.0 mm (207 GPa)</text>
+  <text x="632" y="196" font-size="10.5" fill="#475569">• Cast Iron Flange: 20.0 mm (100 GPa)</text>
+  <text x="632" y="213" font-size="10.5" fill="#475569">• Bottom Washer ISO 7089: 2.5 mm</text>
+
+  <line x1="630" y1="228" x2="870" y2="228" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="632" y="248" font-size="11" font-weight="bold" fill="#0F172A">Rotscher 30° &amp; Bolt Stiffness:</text>
+  <text x="632" y="266" font-size="10.5" fill="#0369A1">• k_b = 467.06 MN/m (L = 60 mm)</text>
+  <text x="632" y="283" font-size="10.5" fill="#0369A1">• k_m = 1553.46 MN/m</text>
+  <text x="632" y="300" font-size="10.5" font-weight="bold" fill="#0F172A">• Stiffness ratio C = 0.2312</text>
+
+  <line x1="630" y1="315" x2="870" y2="315" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="632" y="335" font-size="11" font-weight="bold" fill="#0F172A">Tightening &amp; Margins (8× M12):</text>
+  <text x="632" y="353" font-size="10.5" fill="#475569">• Preload F_i = 37.94 kN (75% Sp)</text>
+  <text x="632" y="370" font-size="10.5" fill="#475569">• Torque T = 91.04 N·m (K=0.20)</text>
+  <text x="632" y="387" font-size="10.5" fill="#0F766E">• n_f (Goodman) = 2.64</text>
+  <text x="632" y="404" font-size="10.5" fill="#0F766E">• n_p (Langer) = 1.23</text>
+  <text x="632" y="421" font-size="10.5" fill="#0F766E">• n_0 (Separation) = 3.49</text>
+</svg>

@@ -1,0 +1,172 @@
+{
+  "case": "03_fatigue_pressure_flange",
+  "units": "SI / NOM-008-SE-2021",
+  "inputs": {
+    "bore_Di_mm": 120.0,
+    "wall_thickness_mm": 12.0,
+    "bolt_circle_Dbc_mm": 176.0,
+    "flange_od_Do_mm": 216.0,
+    "num_bolts": 8,
+    "pressure_min_MPa": 0.0,
+    "pressure_max_MPa": 10.0,
+    "total_load_P_max_N": 113097.34,
+    "bolt_load_P_max_N": 14137.17
+  },
+  "selection_summary": {
+    "total_evaluated": 46,
+    "total_passed": 27,
+    "total_rejected": 19,
+    "recommended_size": "M12",
+    "recommended_grade": "8.8"
+  },
+  "baseline_metal_to_metal": {
+    "label": "M12x1.75 Class 8.8",
+    "designation": "M12x1.75",
+    "grade": "8.8",
+    "grip_l_mm": 45.0,
+    "bolt_L_mm": 60.0,
+    "kb_MN_m": 467.0639,
+    "km_MN_m": 1553.459,
+    "C_effective": 0.23116,
+    "preload_Fi_N": 37935.0,
+    "torque_T_Nm": 91.04,
+    "sigma_i_MPa": 450.0,
+    "sigma_a_MPa": 19.38,
+    "sigma_m_MPa": 469.38,
+    "sigma_max_MPa": 488.77,
+    "nf_goodman": 2.637,
+    "nf_gerber": 3.972,
+    "nf_asme_elliptic": 3.399,
+    "np_langer": 1.228,
+    "n0_separation": 3.49
+  },
+  "soft_gasket_comparison": {
+    "label": "Soft Gasket (2 mm)",
+    "designation": "M12x1.75",
+    "grade": "8.8",
+    "grip_l_mm": 47.0,
+    "bolt_L_mm": 65.0,
+    "kb_MN_m": 458.1504,
+    "km_MN_m": 293.2116,
+    "C_effective": 0.60976,
+    "preload_Fi_N": 37935.0,
+    "torque_T_Nm": 91.04,
+    "sigma_i_MPa": 450.0,
+    "sigma_a_MPa": 51.13,
+    "sigma_m_MPa": 501.13,
+    "sigma_max_MPa": 552.26,
+    "nf_goodman": 1.0,
+    "nf_gerber": 1.506,
+    "nf_asme_elliptic": 1.288,
+    "np_langer": 1.086,
+    "n0_separation": 6.876
+  },
+  "unpreloaded_comparison": {
+    "label": "Unpreloaded (Ki = 0)",
+    "designation": "M12x1.75",
+    "grade": "8.8",
+    "grip_l_mm": 45.0,
+    "bolt_L_mm": 60.0,
+    "kb_MN_m": 467.0639,
+    "km_MN_m": 1553.459,
+    "C_effective": 1.0,
+    "preload_Fi_N": 0.0,
+    "torque_T_Nm": 0.0,
+    "sigma_i_MPa": 0.0,
+    "sigma_a_MPa": 83.85,
+    "sigma_m_MPa": 83.85,
+    "sigma_max_MPa": 167.7,
+    "nf_goodman": 1.332,
+    "nf_gerber": 1.503,
+    "nf_asme_elliptic": 1.504,
+    "np_langer": 3.578,
+    "n0_separation": 0.0
+  },
+  "preload_sweep": [
+    {
+      "Ki": 0.0,
+      "preload_Fi_N": 0.0,
+      "sigma_a_MPa": 83.85,
+      "sigma_m_MPa": 83.85,
+      "nf_goodman": 1.332,
+      "np_langer": 3.578,
+      "n0_separation": 0.0,
+      "separates": true
+    },
+    {
+      "Ki": 0.25,
+      "preload_Fi_N": 12645.0,
+      "sigma_a_MPa": 19.38,
+      "sigma_m_MPa": 169.38,
+      "nf_goodman": 4.719,
+      "np_langer": 3.179,
+      "n0_separation": 1.163,
+      "separates": false
+    },
+    {
+      "Ki": 0.4,
+      "preload_Fi_N": 20232.0,
+      "sigma_a_MPa": 19.38,
+      "sigma_m_MPa": 259.38,
+      "nf_goodman": 4.095,
+      "np_langer": 2.152,
+      "n0_separation": 1.861,
+      "separates": false
+    },
+    {
+      "Ki": 0.55,
+      "preload_Fi_N": 27819.0,
+      "sigma_a_MPa": 19.38,
+      "sigma_m_MPa": 349.38,
+      "nf_goodman": 3.47,
+      "np_langer": 1.627,
+      "n0_separation": 2.559,
+      "separates": false
+    },
+    {
+      "Ki": 0.65,
+      "preload_Fi_N": 32877.0,
+      "sigma_a_MPa": 19.38,
+      "sigma_m_MPa": 409.38,
+      "nf_goodman": 3.054,
+      "np_langer": 1.399,
+      "n0_separation": 3.025,
+      "separates": false
+    },
+    {
+      "Ki": 0.75,
+      "preload_Fi_N": 37935.0,
+      "sigma_a_MPa": 19.38,
+      "sigma_m_MPa": 469.38,
+      "nf_goodman": 2.637,
+      "np_langer": 1.228,
+      "n0_separation": 3.49,
+      "separates": false
+    },
+    {
+      "Ki": 0.85,
+      "preload_Fi_N": 42993.0,
+      "sigma_a_MPa": 19.38,
+      "sigma_m_MPa": 529.38,
+      "nf_goodman": 2.221,
+      "np_langer": 1.093,
+      "n0_separation": 3.955,
+      "separates": false
+    },
+    {
+      "Ki": 0.9,
+      "preload_Fi_N": 45522.0,
+      "sigma_a_MPa": 19.38,
+      "sigma_m_MPa": 559.38,
+      "nf_goodman": 2.013,
+      "np_langer": 1.037,
+      "n0_separation": 4.188,
+      "separates": false
+    }
+  ],
+  "diagrams": {
+    "goodman_diagram": "C:\\01_Antigravity\\01_Projects\\06_GitHub_Portfolio\\showcases\\bolted-joint-design-engine\\cases\\03_fatigue_pressure_flange\\outputs\\goodman_diagram.svg",
+    "flange_section_view": "C:\\01_Antigravity\\01_Projects\\06_GitHub_Portfolio\\showcases\\bolted-joint-design-engine\\cases\\03_fatigue_pressure_flange\\outputs\\flange_section_view.svg",
+    "preload_fatigue_sweep": "C:\\01_Antigravity\\01_Projects\\06_GitHub_Portfolio\\showcases\\bolted-joint-design-engine\\cases\\03_fatigue_pressure_flange\\outputs\\preload_fatigue_sweep.svg"
+  }
+}
