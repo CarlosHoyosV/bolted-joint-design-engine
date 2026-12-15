@@ -1,5 +1,8 @@
 # `bolted-joint-design-engine` — Parametric Fastener Selection, CAD & 3-Level FEA
 
+[![CI — Benchmarks & CIELAB Audit](https://github.com/CarlosHoyosV/bolted-joint-design-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/CarlosHoyosV/bolted-joint-design-engine/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0F172A.svg)](LICENSE)
+
 **Author:** Carlos Hoyos (`@CarlosHoyosV`)  
 **Unit System:** SI / **NOM-008-SE-2021** ($\text{mm}$, $\text{N}$, $\text{kN}$, $\text{MPa}$, $\text{GPa}$, $\text{N}\cdot\text{m}$, $\text{g}$)  
 **Engineering Stack:** Python 3.11 · FreeCAD 26.3 (`Part`, `MeshPart`) · Gmsh (`C3D10`) · CalculiX (`ccx`) · Vector SVG & LaTeX/TikZ (`siunitx`, `booktabs`)
@@ -44,6 +47,17 @@ python -m unittest discover -s tests -v
 
 ---
 
+## Engineering Scope & Liability Disclaimer
+
+The models, analytical scripts, Finite Element Analysis (FEA) benchmarks, CAD deliverables (`.FCStd`, `.STEP`, `.DXF`, `.STL`), and interactive visualizations in this repository are provided **strictly for educational, methodological demonstration, and technical portfolio purposes**.
+
+* **Idealized Assumptions:** All analytical calculations and numerical simulations rely on idealized boundary conditions, isotropic linear-elastic or simplified contact/fatigue models, and nominal textbook/standard properties (ISO, ASME, AISC, ASTM, NOM).
+* **No Professional Certification:** Nothing in this repository constitutes a certified structural calculation, fabrication sign-off, or Professional Engineer (PE) approval.
+* **Real-World Deployment:** Any physical fabrication, load-bearing installation, or safety-critical application requires independent experimental/physical testing, verification of actual material certificates, welding/manufacturing tolerances, local building or industrial code compliance, and formal review and sign-off by a licensed engineer.
+* **License & Warranty:** Provided under the **MIT License** on an **"AS IS"** basis, without warranty of any kind, express or implied.
+
+---
+
 <details>
 <summary>Resumen en Español (Motor de Diseño y Selección de Uniones Atornilladas)</summary>
 
@@ -54,5 +68,7 @@ Herramienta determinista en **Python 3.11 + FreeCAD 26.3 + CalculiX (`ccx`)** pa
 * **Caso 01:** Unión axial en placas sujetas con $2\times$ pernos **M10 × 1.5 × 50 mm Clase 5.8** ($k_b$ y $k_m$ validados frente a FEA elástico y curva de separación no lineal hasta $27\text{ kN}$).
 * **Caso 02:** Ménsula excéntrica a muro con grupo de 3 pernos (**Modo A fricción M16 Clase 9.8** vs. **Modo B cortante excéntrico M20 Clase 8.8**) comparando contacto con fricción ($\mu=0.40$) frente a deslizamiento ($\mu=0.01$).
 * **Caso 03:** Brida circular multimaterial (tapa AISI 1020 + cilindro hierro gris ASTM A48 G25) bajo fatiga cíclica ($0\text{–}10\text{ MPa}$, **8× M12 × 1.75 × 60 mm Clase 8.8**), evaluando Goodman, Gerber, ASME-Elíptico y Langer frente a colapso de rigidez por empaque blando.
+
+**Aviso de Alcance y Responsabilidad Técnica:** Los modelos, scripts, benchmarks FEA y entregables CAD se publican estrictamente con fines educativos, de demostración metodológica y de portafolio bajo supuestos idealizados. No constituyen una memoria de cálculo certificada ni autorización de fabricación; cualquier uso real bajo carga requiere pruebas físicas independientes, verificación de materiales/tolerancias, cumplimiento normativo y firma de un ingeniero responsable acreditado. Distribuido bajo Licencia MIT *"TAL CUAL"* (*AS IS*).
 
 </details>
