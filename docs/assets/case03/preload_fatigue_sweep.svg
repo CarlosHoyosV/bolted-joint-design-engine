@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="500" fill="#FFFFFF"/>
+  <text x="80" y="32" font-size="17" font-weight="bold" fill="#0F172A">Preload Ratio (Ki) Sensitivity — Fatigue, Yield &amp; Separation</text>
+  <text x="80" y="52" font-size="12" fill="#475569">M12 × 1.75 Class 8.8 · P_max = 14.14 kN/bolt · Metal-to-Metal vs. Soft Gasket</text>
+
+  <!-- Separation Risk Zone -->
+  <rect x="80" y="75" width="132.4" height="355" fill="#B91C1C" fill-opacity="0.08"/>
+  <text x="146.2" y="95" font-size="10" font-weight="bold" text-anchor="middle" fill="#B91C1C">Flange</text>
+  <text x="146.2" y="108" font-size="10" font-weight="bold" text-anchor="middle" fill="#B91C1C">Separates</text>
+
+  <line x1="80.0" y1="75" x2="80.0" y2="430" stroke="#E2E8F0" stroke-width="1"/><text x="80.0" y="452" font-size="11" text-anchor="middle" fill="#475569">0.00</text><line x1="203.2" y1="75" x2="203.2" y2="430" stroke="#E2E8F0" stroke-width="1"/><text x="203.2" y="452" font-size="11" text-anchor="middle" fill="#475569">0.20</text><line x1="326.3" y1="75" x2="326.3" y2="430" stroke="#E2E8F0" stroke-width="1"/><text x="326.3" y="452" font-size="11" text-anchor="middle" fill="#475569">0.40</text><line x1="449.5" y1="75" x2="449.5" y2="430" stroke="#E2E8F0" stroke-width="1"/><text x="449.5" y="452" font-size="11" text-anchor="middle" fill="#475569">0.60</text><line x1="541.8" y1="75" x2="541.8" y2="430" stroke="#E2E8F0" stroke-width="1"/><text x="541.8" y="452" font-size="11" text-anchor="middle" fill="#475569">0.75</text><line x1="634.2" y1="75" x2="634.2" y2="430" stroke="#E2E8F0" stroke-width="1"/><text x="634.2" y="452" font-size="11" text-anchor="middle" fill="#475569">0.90</text><line x1="80" y1="430.0" x2="665" y2="430.0" stroke="#E2E8F0" stroke-width="1"/><text x="70" y="434.0" font-size="11" text-anchor="end" fill="#475569">0.0</text><line x1="80" y1="359.0" x2="665" y2="359.0" stroke="#E2E8F0" stroke-width="1"/><text x="70" y="363.0" font-size="11" text-anchor="end" fill="#475569">1.0</text><line x1="80" y1="288.0" x2="665" y2="288.0" stroke="#E2E8F0" stroke-width="1"/><text x="70" y="292.0" font-size="11" text-anchor="end" fill="#475569">2.0</text><line x1="80" y1="217.0" x2="665" y2="217.0" stroke="#E2E8F0" stroke-width="1"/><text x="70" y="221.0" font-size="11" text-anchor="end" fill="#475569">3.0</text><line x1="80" y1="146.0" x2="665" y2="146.0" stroke="#E2E8F0" stroke-width="1"/><text x="70" y="150.0" font-size="11" text-anchor="end" fill="#475569">4.0</text><line x1="80" y1="75.0" x2="665" y2="75.0" stroke="#E2E8F0" stroke-width="1"/><text x="70" y="79.0" font-size="11" text-anchor="end" fill="#475569">5.0</text>
+  <rect x="80" y="75" width="585" height="355" fill="none" stroke="#0F172A" stroke-width="1.4"/>
+
+  <!-- Unity threshold -->
+  <line x1="80" y1="359.0" x2="665" y2="359.0" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text x="659" y="354.0" font-size="10" text-anchor="end" fill="#B91C1C">Failure / Separation Limit (n = 1.0)</text>
+
+  <!-- Target Ki = 0.75 vertical line -->
+  <line x1="541.8" y1="75" x2="541.8" y2="430" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="6,3"/>
+
+  <!-- Curves -->
+  <polyline fill="none" stroke="#0369A1" stroke-width="2.0" points="80.0,335.5 233.9,94.9 326.3,139.3 418.7,183.6 480.3,213.2 541.8,242.8 603.4,272.3 634.2,287.1"/>
+  <polyline fill="none" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="7,4" points="80.0,430.0 233.9,347.4 326.3,297.8 418.7,248.3 480.3,215.2 541.8,182.2 603.4,149.2 634.2,132.6"/>
+  <polyline fill="none" stroke="#0F172A" stroke-width="1.4" stroke-dasharray="3,3" points="80.0,176.0 233.9,204.3 326.3,277.2 418.7,314.5 480.3,330.6 541.8,342.8 603.4,352.4 634.2,356.4"/>
+  <circle cx="80.0" cy="335.5" r="4.5" fill="#0369A1" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="233.9" cy="94.9" r="4.5" fill="#0369A1" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="326.3" cy="139.3" r="4.5" fill="#0369A1" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="418.7" cy="183.6" r="4.5" fill="#0369A1" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="480.3" cy="213.2" r="4.5" fill="#0369A1" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="541.8" cy="242.8" r="4.5" fill="#0369A1" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="603.4" cy="272.3" r="4.5" fill="#0369A1" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="634.2" cy="287.1" r="4.5" fill="#0369A1" stroke="#FFFFFF" stroke-width="1.2"/>
+  <rect x="76.0" y="426.0" width="8" height="8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.2"/><rect x="229.9" y="343.4" width="8" height="8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.2"/><rect x="322.3" y="293.8" width="8" height="8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.2"/><rect x="414.7" y="244.3" width="8" height="8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.2"/><rect x="476.3" y="211.2" width="8" height="8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.2"/><rect x="537.8" y="178.2" width="8" height="8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.2"/><rect x="599.4" y="145.2" width="8" height="8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.2"/><rect x="630.2" y="128.6" width="8" height="8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.2"/>
+
+  <!-- Soft Gasket Collapse Marker at Ki=0.75 -->
+  <polygon points="541.8,352.0 548.8,359.0 541.8,366.0 534.8,359.0"
+           fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="529.8" y="349.0" font-size="10.5" font-weight="bold" text-anchor="end" fill="#B45309">Soft Gasket n_f=1.00</text>
+
+  <text x="372.5" y="482" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">Preload Ratio Ki = Fi / (Sp · At)</text>
+  <text x="24" y="252.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A" transform="rotate(-90 24 252.5)">Safety Factor (n)</text>
+
+  <!-- Legend -->
+  <rect x="683" y="75" width="200" height="210" rx="0" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+  <rect x="683" y="75" width="200" height="28" rx="0" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="693" y="94" font-size="11" font-weight="bold" fill="#0F172A">SAFETY FACTORS</text>
+
+  <line x1="695" y1="125" x2="725" y2="125" stroke="#0369A1" stroke-width="2.0"/>
+  <circle cx="710" cy="125" r="4" fill="#0369A1"/>
+  <text x="733" y="129" font-size="11" fill="#0F172A">n_f (Goodman)</text>
+
+  <line x1="695" y1="155" x2="725" y2="155" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="7,4"/>
+  <rect x="706" y="151" width="8" height="8" fill="#0F766E"/>
+  <text x="733" y="159" font-size="11" fill="#0F172A">n_0 (Separation)</text>
+
+  <line x1="695" y1="185" x2="725" y2="185" stroke="#0F172A" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <text x="733" y="189" font-size="11" fill="#0F172A">n_p (Langer Yield)</text>
+
+  <line x1="693" y1="207" x2="873" y2="207" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="695" y="227" font-size="10.5" font-weight="bold" fill="#0F172A">Optimal Ki = 0.75:</text>
+  <text x="695" y="244" font-size="10.5" fill="#0369A1">n_f=2.64 | n_0=3.49</text>
+  <text x="695" y="261" font-size="10.5" fill="#B45309">Gasket: n_f=1.00</text>
+</svg>

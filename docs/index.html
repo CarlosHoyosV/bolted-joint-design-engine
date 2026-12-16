@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bolted-joint-design-engine · v1.0.0 | ISO Engineering Dashboard</title>
+  <style>
+    :root {
+      --primary-slate: #0F172A;
+      --steel-blue: #0284C7;
+      --steel-blue-dark: #0369A1;
+      --accent-load: #B91C1C;
+      --secondary-ok: #0F766E;
+      --warning-amber: #B45309;
+      --neutral-muted: #475569;
+      --surface-canvas: #FFFFFF;
+      --surface-panel: #F8FAFC;
+      --fill-plate-a: #EBF1F6;
+      --fill-plate-b: #DCE5EE;
+      --fill-bolt: #E0F2FE;
+      --fill-bolt-head: #BAE6FD;
+      --fill-washer: #94A3B8;
+      --border-subtle: #CBD5E1;
+      --grid-line: #E2E8F0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--surface-canvas);
+      color: var(--primary-slate);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 20px 48px;
+    }
+
+    /* ISO Title Block Header */
+    .iso-title-block {
+      border: 1.2px solid var(--primary-slate);
+      background: var(--surface-canvas);
+      margin-bottom: 18px;
+    }
+
+    .title-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border-bottom: 1.2px solid var(--primary-slate);
+      background: var(--fill-plate-a);
+    }
+
+    .title-main {
+      padding: 14px 18px;
+      border-right: 1.2px solid var(--primary-slate);
+    }
+
+    .title-main h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--primary-slate);
+    }
+
+    .title-main p {
+      margin: 0;
+      color: var(--neutral-muted);
+      font-size: 0.9rem;
+    }
+
+    .title-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(130px, auto));
+    }
+
+    .meta-cell {
+      padding: 8px 12px;
+      border-left: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      background: var(--surface-canvas);
+    }
+
+    .meta-cell:nth-child(3),
+    .meta-cell:nth-child(4) {
+      border-bottom: none;
+    }
+
+    .meta-label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--neutral-muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+
+    .meta-val {
+      font-weight: 700;
+      color: var(--primary-slate);
+    }
+
+    .title-standards-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 18px;
+      background: var(--surface-panel);
+      font-size: 0.8rem;
+    }
+
+    .std-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .std-tag {
+      border: 1px solid var(--primary-slate);
+      background: var(--surface-canvas);
+      padding: 2px 8px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .std-tag.accent {
+      background: var(--fill-bolt);
+      border-color: var(--steel-blue-dark);
+      color: var(--steel-blue-dark);
+    }
+
+    .repo-link {
+      color: var(--steel-blue-dark);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--steel-blue-dark);
+    }
+
+    .repo-link:hover {
+      color: var(--primary-slate);
+      border-bottom-color: var(--primary-slate);
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--primary-slate);
+      margin-bottom: 20px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: var(--surface-panel);
+      color: var(--neutral-muted);
+      border: 1.2px solid var(--border-subtle);
+      border-bottom: none;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--fill-plate-a);
+      color: var(--primary-slate);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-slate);
+      color: var(--surface-canvas);
+      border-color: var(--primary-slate);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .title-top { grid-template-columns: 1fr; }
+      .title-main { border-right: none; border-bottom: 1.2px solid var(--primary-slate); }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-box {
+      border: 1.2px solid var(--primary-slate);
+      background: var(--surface-canvas);
+    }
+
+    .kpi-head {
+      background: var(--fill-plate-a);
+      border-bottom: 1px solid var(--primary-slate);
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--neutral-muted);
+    }
+
+    .kpi-body {
+      padding: 10px 12px;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary-slate);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--neutral-muted);
+      margin-top: 2px;
+    }
+
+    /* ISO Spec Panels */
+    .iso-panel {
+      border: 1.2px solid var(--primary-slate);
+      background: var(--surface-canvas);
+      margin-bottom: 20px;
+    }
+
+    .iso-panel-header {
+      background: var(--fill-plate-a);
+      border-bottom: 1.2px solid var(--primary-slate);
+      padding: 9px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .iso-panel-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary-slate);
+      margin: 0;
+    }
+
+    .iso-panel-subtitle {
+      font-size: 0.78rem;
+      color: var(--neutral-muted);
+    }
+
+    .iso-panel-body {
+      padding: 14px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.iso-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    table.iso-table th,
+    table.iso-table td {
+      border: 1px solid var(--border-subtle);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.iso-table thead th {
+      background: var(--fill-plate-a);
+      color: var(--primary-slate);
+      font-weight: 700;
+      border-bottom: 1.2px solid var(--primary-slate);
+      white-space: nowrap;
+    }
+
+    table.iso-table tbody tr:nth-child(even) {
+      background: var(--surface-panel);
+    }
+
+    table.iso-table tbody tr.row-optimal {
+      background: var(--fill-bolt);
+      font-weight: 600;
+    }
+
+    .num {
+      text-align: right !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Status Badges (Double-encoded: icon + text + high-contrast color) */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+    }
+
+    .badge-optimal {
+      color: var(--steel-blue-dark);
+      background: var(--fill-bolt);
+      border-color: var(--steel-blue-dark);
+    }
+
+    .badge-pass {
+      color: var(--secondary-ok);
+      background: var(--surface-canvas);
+      border-color: var(--secondary-ok);
+    }
+
+    .badge-warn {
+      color: var(--warning-amber);
+      background: var(--surface-canvas);
+      border-color: var(--warning-amber);
+    }
+
+    .badge-reject {
+      color: var(--accent-load);
+      background: var(--surface-canvas);
+      border-color: var(--accent-load);
+    }
+
+    /* Spec Strip */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+
+    .spec-item {
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-panel);
+      padding: 8px 10px;
+    }
+
+    .spec-item .k {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--neutral-muted);
+      font-weight: 600;
+    }
+
+    .spec-item .v {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-slate);
+      margin-top: 2px;
+    }
+
+    /* SVG Gallery */
+    .svg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .svg-card {
+      border: 1.2px solid var(--primary-slate);
+      background: var(--surface-canvas);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .svg-card:hover {
+      border-color: var(--steel-blue);
+    }
+
+    .svg-card-head {
+      background: var(--fill-plate-a);
+      border-bottom: 1px solid var(--primary-slate);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .svg-zoom-hint {
+      color: var(--steel-blue-dark);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .svg-frame {
+      padding: 10px;
+      background: var(--surface-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 230px;
+    }
+
+    .svg-frame img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-caption {
+      padding: 7px 10px;
+      border-top: 1px solid var(--grid-line);
+      background: var(--surface-panel);
+      font-size: 0.78rem;
+      color: var(--neutral-muted);
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--primary-slate);
+      background: var(--surface-canvas);
+      color: var(--primary-slate);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--steel-blue-dark);
+      border-color: var(--steel-blue-dark);
+      color: var(--surface-canvas);
+    }
+
+    .search-input {
+      border: 1px solid var(--primary-slate);
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      min-width: 220px;
+      background: var(--surface-canvas);
+      color: var(--primary-slate);
+    }
+
+    .btn-jump {
+      border: 1px solid var(--steel-blue-dark);
+      background: var(--fill-bolt);
+      color: var(--steel-blue-dark);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-jump:hover {
+      background: var(--steel-blue-dark);
+      color: var(--surface-canvas);
+    }
+
+    /* Callout Strip */
+    .callout {
+      border-left: 4px solid var(--steel-blue);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--surface-panel);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--accent-load);
+    }
+
+    /* Telemetry Strip */
+    .telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-panel);
+      font-size: 0.82rem;
+    }
+
+    /* Modal Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface-canvas);
+      border: 2px solid var(--primary-slate);
+      max-width: 1040px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      background: var(--fill-plate-a);
+      border-bottom: 1.2px solid var(--primary-slate);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close {
+      border: 1px solid var(--primary-slate);
+      background: var(--surface-canvas);
+      color: var(--primary-slate);
+      padding: 4px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      background: var(--surface-canvas);
+    }
+
+    .modal-body img {
+      max-width: 100%;
+      max-height: 74vh;
+      height: auto;
+    }
+
+    .modal-foot {
+      padding: 8px 14px;
+      background: var(--surface-panel);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--neutral-muted);
+    }
+
+    /* Footer Disclaimer */
+    footer.disclaimer {
+      margin-top: 28px;
+      border: 1.2px solid var(--primary-slate);
+      background: var(--surface-panel);
+      padding: 16px 18px;
+      font-size: 0.82rem;
+    }
+
+    footer.disclaimer h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+    }
+
+    footer.disclaimer ul {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+
+    footer.disclaimer details {
+      margin-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 8px;
+    }
+
+    footer.disclaimer summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--steel-blue-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ISO TITLE BLOCK -->
+    <header class="iso-title-block">
+      <div class="title-top">
+        <div class="title-main">
+          <h1>bolted-joint-design-engine · Verification &amp; ISO Selection Dashboard</h1>
+          <p>Deterministic Python Sizing · Comparative ISO Fastener Selection · CIELAB Vector Diagrams · 3-Level CalculiX FEA</p>
+        </div>
+        <div class="title-meta-grid">
+          <div class="meta-cell">
+            <span class="meta-label">Release</span>
+            <span class="meta-val mono">v1.0.0</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Unit System</span>
+            <span class="meta-val mono">SI / NOM-008-SE-2021</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Author</span>
+            <span class="meta-val mono">@CarlosHoyosV</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Verification</span>
+            <span class="meta-val mono" style="color: var(--secondary-ok);">10/10 unittest OK</span>
+          </div>
+        </div>
+      </div>
+      <div class="title-standards-bar">
+        <div class="std-tags">
+          <span class="std-tag accent">Industrial Slate &amp; Steel Blue</span>
+          <span class="std-tag">ISO 261 / 262</span>
+          <span class="std-tag">ISO 898-1</span>
+          <span class="std-tag">ISO 4014</span>
+          <span class="std-tag">ISO 4032</span>
+          <span class="std-tag">ISO 7089</span>
+          <span class="std-tag">FreeCAD 26.3 · Gmsh C3D10 · CalculiX ccx</span>
+        </div>
+        <div>
+          <a class="repo-link" href="https://github.com/CarlosHoyosV/bolted-joint-design-engine" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tab-bar" role="tablist" aria-label="Case Study Navigation">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">Overview &amp; Matrix</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="case01">Case 01 · Axial Joint</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="case02">Case 02 · Eccentric Bracket</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="case03">Case 03 · Fatigue Flange</button>
+    </nav>
+
+    <!-- TAB 0: OVERVIEW & MATRIX -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-head">Case Studies</div>
+          <div class="kpi-body">
+            <div class="kpi-value mono">03</div>
+            <div class="kpi-sub">Axial · Eccentric · Cyclic Fatigue</div>
+          </div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-head">FEA Verification</div>
+          <div class="kpi-body">
+            <div class="kpi-value mono">3 Levels</div>
+            <div class="kpi-sub">Analytical · Linear · Nonlinear Contact</div>
+          </div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-head">Automated Suite</div>
+          <div class="kpi-body">
+            <div class="kpi-value mono" style="color: var(--secondary-ok);">10 / 10</div>
+            <div class="kpi-sub">Benchmarks &amp; CIELAB contrast pass</div>
+          </div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-head">Vector Diagrams</div>
+          <div class="kpi-body">
+            <div class="kpi-value mono">8 SVGs</div>
+            <div class="kpi-sub">ΔL* ≥ 45 canvas · 0° sharp ISO frames</div>
+          </div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-head">ISO Evaluations</div>
+          <div class="kpi-body">
+            <div class="kpi-value mono">114+</div>
+            <div class="kpi-sub">M6–M24 × Classes 4.6–12.9 audited</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="iso-panel">
+        <div class="iso-panel-header">
+          <h2 class="iso-panel-title">Unified Case Study Comparison Matrix (Cases 01–03)</h2>
+          <span class="iso-panel-subtitle">Click any case button to inspect full 3-level FEA tables, ISO matrices &amp; zoomable SVGs</span>
+        </div>
+        <div class="iso-panel-body table-wrap">
+          <table class="iso-table">
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Engineering Problem</th>
+                <th>Load &amp; Material Regime</th>
+                <th>Optimal ISO BOM</th>
+                <th>Critical Verification Finding</th>
+                <th>CAD Assembly</th>
+                <th>Inspect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>01</strong></td>
+                <td><strong>Axial Bolted Joint</strong><br><span style="color: var(--neutral-muted);">Clamped Plates / Pillow Block</span></td>
+                <td><span class="mono">P = 9.0 kN</span> (<span class="mono">2 bolts</span>, <span class="mono">n_d = 4.0</span>)<br>AISI 1020 (<span class="mono">E = 207 GPa</span>)</td>
+                <td><span class="badge badge-optimal">★ 2× M10×1.5×50 Cl. 5.8</span><br><span class="mono">F_i = 19.84 kN · T = 39.67 N·m</span></td>
+                <td><span class="mono">k_b -2.38%</span>, <span class="mono">k_m -9.93%</span> vs FEA; separation at <span class="mono">P ≈ 22.5 kN</span> (<span class="mono">5×</span> service)</td>
+                <td class="mono">10 solids · 2.023 kg<br>3,152 STL facets</td>
+                <td><button class="btn-jump" data-jump="case01">Open Case 01 →</button></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>02</strong></td>
+                <td><strong>Eccentric 3-Bolt Bracket</strong><br><span style="color: var(--neutral-muted);">Cantilever Wall Mount</span></td>
+                <td><span class="mono">P = 24.0 kN</span> (<span class="mono">e_x = +150 mm</span>, <span class="mono">n_d = 6.0</span>)<br>Structural Steel · <span class="mono">μ = 0.40 vs 0.01</span></td>
+                <td><span class="badge badge-optimal">★ Mode A: M16 Cl. 9.8</span><br><span class="badge badge-pass">✓ Mode B: M20×2.5 Cl. 8.8</span></td>
+                <td>Critical bolt <span class="mono">D_R</span>; friction loss (<span class="mono">μ = 0.40 → 0.01</span>) raises tip deflection <span class="mono">+23.8%</span> &amp; peak VM <span class="mono">+10.7%</span></td>
+                <td class="mono">11 solids · 163.48 kg<br>2,508 STL facets</td>
+                <td><button class="btn-jump" data-jump="case02">Open Case 02 →</button></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>03</strong></td>
+                <td><strong>Fatigue Pressure Flange</strong><br><span style="color: var(--neutral-muted);">Multi-Material Cylinder Head</span></td>
+                <td><span class="mono">p = 0–10 MPa</span> (<span class="mono">8 bolts</span>, <span class="mono">14.14 kN/bolt</span>)<br>AISI 1020 + ASTM A48 G25 Cast Iron</td>
+                <td><span class="badge badge-optimal">★ 8× M12×1.75×60 Cl. 8.8</span><br><span class="mono">n_f(Goodman) = 2.64 · n_p = 1.23</span></td>
+                <td>Soft gasket (<span class="mono">E = 500 MPa</span>) drops <span class="mono">n_f: 2.64 → 1.00</span> and triggers an <span class="mono">8.0×</span> jump in <span class="mono">σ_a</span> &amp; <span class="mono">C_nl</span></td>
+                <td class="mono">34 solids · 11.262 kg<br>10,520 STL facets</td>
+                <td><button class="btn-jump" data-jump="case03">Open Case 03 →</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="iso-panel">
+        <div class="iso-panel-header">
+          <h2 class="iso-panel-title">3-Level Verification Architecture</h2>
+          <span class="iso-panel-subtitle">Why deterministic analytical sizing + linear FEA + nonlinear contact FEA belong together</span>
+        </div>
+        <div class="iso-panel-body">
+          <div class="spec-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="spec-item">
+              <div class="k">Level 1 · Analytical &amp; ISO Selector</div>
+              <div class="v">Shigley / Juvinall + ISO 898-1</div>
+              <p style="margin: 6px 0 0; font-size: 0.82rem; color: var(--neutral-muted);">
+                Evaluates tensile stress area <span class="mono">A_t</span>, Rotscher <span class="mono">30°</span> member stiffness <span class="mono">k_m</span>, stiffness factor <span class="mono">C</span>, separation margin <span class="mono">n_0</span>, and Goodman/Gerber/ASME/Langer fatigue across 46+ ISO candidates.
+              </p>
+            </div>
+            <div class="spec-item">
+              <div class="k">Level 2 · Linear Elastic FEA (C3D10)</div>
+              <div class="v">CalculiX Quadratic Tetrahedra</div>
+              <p style="margin: 6px 0 0; font-size: 0.82rem; color: var(--neutral-muted);">
+                Independently validates bolt axial stiffness <span class="mono">k_b</span>, Rotscher frusta stiffness <span class="mono">k_m</span>, and unpreloaded stress distribution on the exact 3D FreeCAD STEP assembly.
+              </p>
+            </div>
+            <div class="spec-item">
+              <div class="k">Level 3 · Nonlinear Contact + Preload</div>
+              <div class="v">SURFACE TO SURFACE + Thermal ΔT</div>
+              <p style="margin: 6px 0 0; font-size: 0.82rem; color: var(--neutral-muted);">
+                Calibrates thermal contraction <span class="mono">ΔT</span> to match <span class="mono">F_i</span>, resolves friction vs. slip (<span class="mono">μ = 0.40 vs 0.01</span>), joint separation, and VDI 2230 loading-plane shielding.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: CASE 01 -->
+    <section id="tab-case01" class="tab-panel">
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="k">Recommended Fastener</div>
+          <div class="v">2× M10×1.5×50 Cl. 5.8</div>
+        </div>
+        <div class="spec-item">
+          <div class="k">Initial Preload / Torque</div>
+          <div class="v mono">19.84 kN · 39.67 N·m</div>
+        </div>
+        <div class="spec-item">
+          <div class="k">Safety Margins</div>
+          <div class="v mono">n_stat = 4.90 · n_0 = 5.39</div>
+        </div>
+        <div class="spec-item">
+          <div class="k">ISO Matrix Summary</div>
+          <div class="v mono">46 eval · 38 pass · 8 reject</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Engineering Takeaway:</strong> Level 1 (Analytical) and Level 2 (Linear FEA) agree within <span class="mono">-2.38%</span> on <span class="mono">k_b</span> and <span class="mono">-9.93%</span> on Rotscher <span class="mono">30°</span> <span class="mono">k_m</span>. Level 3 Nonlinear Contact FEA captures the VDI 2230 loading-plane shielding (<span class="mono">C_nl = 0.01111</span>), keeping thread stress at <span class="mono">357.16 MPa &lt; S_p = 380 MPa</span> even at <span class="mono">4×</span> overload (<span class="mono">18.0 kN/bolt</span>) until separation near <span class="mono">22.5 kN/bolt</span>.
+      </div>
+
+      <div class="iso-panel">
+        <div class="iso-panel-header">
+          <h2 class="iso-panel-title">Case 01 · 3-Level Verification Matrix (SI / NOM-008-SE-2021)</h2>
+          <span class="iso-panel-subtitle">AISI 1020 plates (16+16 mm) + ISO 7089 washers (grip l = 36.0 mm), P = 4.5 kN/bolt</span>
+        </div>
+        <div class="iso-panel-body table-wrap">
+          <table class="iso-table" id="c01-verif-table"></table>
+        </div>
+      </div>
+
+      <div class="iso-panel">
+        <div class="iso-panel-header">
+          <h2 class="iso-panel-title">Case 01 · Vector Technical Diagrams (Click to Zoom)</h2>
+          <span class="iso-panel-subtitle">CIELAB-verified SVG deliverables</span>
+        </div>
+        <div class="iso-panel-body">
+          <div class="svg-grid" id="c01-svgs"></div>
+        </div>
+      </div>
+
+      <div class="iso-panel">
+        <div class="iso-panel-header">
+          <h2 class="iso-panel-title">Case 01 · Comparative ISO Fastener Selection Table</h2>
+          <span class="iso-panel-subtitle">M6–M24 × Classes 4.6–10.9 (32 core candidates shown)</span>
+        </div>
+        <div class="iso-panel-body">
+          <div class="filter-bar">
+            <div class="filter-pills" data-target="c01">
+              <button class="pill-btn active" data-filter="all">All (32)</button>
+              <button class="pill-btn" data-filter="optimal">★ Optimal</button>
+              <button class="pill-btn" data-filter="passed">✓ Passed</button>
+              <button class="pill-btn" data-filter="rejected">✕ Rejected</button>
+            </div>
+            <input type="search" class="search-input" data-search="c01" placeholder="Filter thread, class, rationale..." />
+          </div>
+          <div class="table-wrap">
+            <table class="iso-table" id="c01-iso-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="telemetry-bar mono">
+        <span><strong>CAD Deliverables:</strong> pillow_block_joint.{FCStd, step, dxf, stl}</span>
+        <span><strong>Solids:</strong> 10</span>
+        <span><strong>Assembly Mass:</strong> 2.023 kg</span>
+        <span><strong>STL Mesh:</strong> 3,152 facets</span>
+      </div>
+    </section>
+
+    <!-- TAB 2: CASE 02 -->
+    <section id="tab-case02" class="tab-panel">
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="k">Mode A (Friction μ = 0.40)</div>
+          <div class="v">3× M16×2.0 Cl. 9.8</div>
+        </div>
+        <div class="spec-item">
+          <div class="k">Mode B (Eccentric Shear)</div>
+          <div class="v">3× M20×2.5 Cl. 8.8</div>
+        </div>
+        <div class="spec-item">
+          <div class="k">Critical Bolt</div>
+          <div class="v mono">D_R (+150, 400) mm</div>
+        </div>
+        <div class="spec-item">
+          <div class="k">Slip Penalty (μ: 0.40 → 0.01)</div>
+          <div class="v mono" style="color: var(--accent-load);">+23.8% δ · +10.7% VM</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Engineering Takeaway:</strong> Every modeling level confirms <strong>D_R</strong> as critical due to constructive addition of primary direct shear (<span class="mono">F'_y</span>) and torsional shear (<span class="mono">F''_D</span>). When dry friction (<span class="mono">μ = 0.40</span>) is lost (<span class="mono">μ = 0.01</span>), bracket tip deflection increases by <span class="mono">+23.8%</span> (<span class="mono">0.408 → 0.505 mm</span>) and peak von Mises stress in <span class="mono">D_R</span> rises by <span class="mono">+10.7%</span> (<span class="mono">355.34 → 393.41 MPa</span>).
+      </div>
+
+      <div class="iso-panel">
+        <div class="iso-panel-header">
+          <h2 class="iso-panel-title">Case 02 · 3-Level Verification Matrix (P = 24.0 kN, M20 Class 8.8)</h2>
+          <span class="iso-panel-subtitle">Cantilever bracket L = 500 mm, e_x = +150 mm, overload P_ov = 144.0 kN</span>
+        </div>
+        <div class="iso-panel-body table-wrap">
+          <table class="iso-table" id="c02-verif-table"></table>
+        </div>
+      </div>
+
+      <div class="iso-panel">
+        <div class="iso-panel-header">
+          <h2 class="iso-panel-title">Case 02 · Vector Technical Diagrams (Click to Zoom)</h2>
+          <span class="iso-panel-subtitle">Mode A Free-Body Elevation &amp; Mode B Eccentric Shear Vectors</span>
+        </div>
+        <div class="iso-panel-body">
+          <div class="svg-grid" id="c02-svgs"></div>
+        </div>
+      </div>
+
+      <div class="iso-panel">
+        <div class="iso-panel-header">
+          <h2 class="iso-panel-title">Case 02 · Comparative ISO Fastener Selection (Mode A vs. Mode B)</h2>
+          <span class="iso-panel-subtitle">22 ISO Thread × Property Class combinations</span>
+        </div>
+        <div class="iso-panel-body">
+          <div class="filter-bar">
+            <div class="filter-pills" data-target="c02">
+              <button class="pill-btn active" data-filter="all">All (22)</button>
+              <button class="pill-btn" data-filter="passed">✓ Mode B Passed</button>
+              <button class="pill-btn" data-filter="rejected">✕ Mode B Rejected</button>
+            </div>
+            <input type="search" class="search-input" data-search="c02" placeholder="Filter thread, class, mode..." />
+          </div>
+          <div class="table-wrap">
+            <table class="iso-table" id="c02-iso-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="telemetry-bar mono">
+        <span><strong>CAD Deliverables:</strong> wall_bracket_assembly.{FCStd, step, dxf, stl}</span>
+        <span><strong>Solids:</strong> 11</span>
+        <span><strong>Assembly Mass:</strong> 163.48 kg</span>
+        <span><strong>STL Mesh:</strong> 2,508 facets</span>
+      </div>
+    </section>
+
+    <!-- TAB 3: CASE 03 -->
+    <section id="tab-case03" class="tab-panel">
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="k">Recommended Fastener</div>
+          <div class="v">8× M12×1.75×60 Cl. 8.8</div>
+        </div>
+        <div class="spec-item">
+          <div class="k">Preload / Torque (K_i = 0.75)</div>
+          <div class="v mono">37.94 kN · 91.04 N·m</div>
+        </div>
+        <div class="spec-item">
+          <div class="k">Fatigue &amp; Yield Margins</div>
+          <div class="v mono">n_f = 2.64 · n_p = 1.23 · n_0 = 3.49</div>
+        </div>
+        <div class="spec-item">
+          <div class="k">Soft Gasket Penalty</div>
+          <div class="v mono" style="color: var(--accent-load);">n_f: 2.64 → 1.00 (8.0× σ_a)</div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>Critical Fatigue Finding:</strong> Inserting a <span class="mono">2 mm</span> compressed-fiber gasket (<span class="mono">E = 500 MPa</span>) collapses <span class="mono">k_m</span> by <span class="mono">81%</span> (<span class="mono">1,553.5 → 293.2 MN/m</span>), driving <span class="mono">C</span> to <span class="mono">0.6098</span> and Goodman fatigue factor down to <span class="mono">1.00</span>. Level 3B Nonlinear Contact FEA independently reproduces an <strong>8.0× jump</strong> in both <span class="mono">C_nl</span> (<span class="mono">0.01314 → 0.10461</span>) and <span class="mono">σ_a</span> (<span class="mono">1.10 → 8.80 MPa</span>).
+      </div>
+
+      <div class="iso-panel">
+        <div class="iso-panel-header">
+          <h2 class="iso-panel-title">Case 03 · 3-Level Verification Matrix (p = 0–10 MPa, Multi-Material Stack)</h2>
+          <span class="iso-panel-subtitle">AISI 1020 Steel Cover (20 mm) + ASTM A48 Class 25 Gray Cast Iron Flange (20 mm) + ISO 7089 Washers</span>
+        </div>
+        <div class="iso-panel-body table-wrap">
+          <table class="iso-table" id="c03-verif-table"></table>
+        </div>
+      </div>
+
+      <div class="iso-panel">
+        <div class="iso-panel-header">
+          <h2 class="iso-panel-title">Case 03 · Vector Technical Diagrams (Click to Zoom)</h2>
+          <span class="iso-panel-subtitle">Flange Cross-Section, Haigh Fatigue Diagram &amp; K_i / Gasket Sweep</span>
+        </div>
+        <div class="iso-panel-body">
+          <div class="svg-grid" id="c03-svgs"></div>
+        </div>
+      </div>
+
+      <div class="iso-panel">
+        <div class="iso-panel-header">
+          <h2 class="iso-panel-title">Case 03 · Comparative ISO Fastener Selection Table</h2>
+          <span class="iso-panel-subtitle">M8–M16 × Classes 4.6–12.9 (30 key candidates shown from 46 evaluated)</span>
+        </div>
+        <div class="iso-panel-body">
+          <div class="filter-bar">
+            <div class="filter-pills" data-target="c03">
+              <button class="pill-btn active" data-filter="all">All (30)</button>
+              <button class="pill-btn" data-filter="optimal">★ Optimal</button>
+              <button class="pill-btn" data-filter="passed">✓ Passed</button>
+              <button class="pill-btn" data-filter="rejected">✕ Rejected</button>
+            </div>
+            <input type="search" class="search-input" data-search="c03" placeholder="Filter thread, class, rationale..." />
+          </div>
+          <div class="table-wrap">
+            <table class="iso-table" id="c03-iso-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="telemetry-bar mono">
+        <span><strong>CAD Deliverables:</strong> pressure_flange_assembly.{FCStd, step, dxf, stl}</span>
+        <span><strong>Solids:</strong> 34</span>
+        <span><strong>Assembly Mass:</strong> 11.262 kg</span>
+        <span><strong>STL Mesh:</strong> 10,520 facets</span>
+      </div>
+    </section>
+
+    <!-- FOOTER: ENGINEERING SCOPE & LIABILITY DISCLAIMER -->
+    <footer class="disclaimer">
+      <h3>Engineering Scope &amp; Liability Disclaimer</h3>
+      <p>
+        The models, analytical scripts, Finite Element Analysis (FEA) benchmarks, CAD deliverables (<code>.FCStd</code>, <code>.STEP</code>, <code>.DXF</code>, <code>.STL</code>), and interactive visualizations in this repository are provided <strong>strictly for educational, methodological demonstration, and technical portfolio purposes</strong>.
+      </p>
+      <ul>
+        <li><strong>Idealized Assumptions:</strong> All analytical calculations and numerical simulations rely on idealized boundary conditions, isotropic linear-elastic or simplified contact/fatigue models, and nominal textbook/standard properties (ISO, ASME, AISC, ASTM, NOM).</li>
+        <li><strong>No Professional Certification:</strong> Nothing in this repository constitutes a certified structural calculation, fabrication sign-off, or Professional Engineer (PE) approval.</li>
+        <li><strong>Real-World Deployment:</strong> Any physical fabrication, load-bearing installation, or safety-critical application requires independent experimental/physical testing, verification of actual material certificates, welding/manufacturing tolerances, local building or industrial code compliance, and formal review and sign-off by a licensed engineer.</li>
+        <li><strong>License &amp; Warranty:</strong> Provided under the <strong>MIT License</strong> on an <strong>"AS IS"</strong> basis, without warranty of any kind, express or implied.</li>
+      </ul>
+      <details>
+        <summary>Aviso de Alcance y Responsabilidad Técnica (Español)</summary>
+        <p style="margin-top: 8px;">
+          Los modelos, scripts de cálculo, benchmarks de Análisis por Elementos Finitos (FEA), entregables CAD (<code>.FCStd</code>, <code>.STEP</code>, <code>.DXF</code>, <code>.STL</code>) y visualizaciones interactivas de este repositorio se publican <strong>estrictamente con fines educativos, de demostración metodológica y de portafolio técnico</strong>.
+        </p>
+        <ul>
+          <li><strong>Supuestos Idealizados:</strong> Todos los cálculos analíticos y simulaciones numéricas parten de condiciones de frontera idealizadas, modelos constitutivos simplificados y propiedades nominales de normas o literatura técnica (ISO, ASME, AISC, ASTM, NOM).</li>
+          <li><strong>Sin Certificación Profesional:</strong> El contenido no constituye una memoria de cálculo certificada, dictamen estructural ni autorización de fabricación.</li>
+          <li><strong>Uso en Producción o Campo:</strong> Cualquier fabricación física, montaje bajo carga o aplicación crítica de seguridad requiere pruebas físicas independientes, verificación de certificados reales de material, tolerancias de manufactura/soldadura, cumplimiento normativo vigente y revisión/firma de un ingeniero responsable acreditado.</li>
+          <li><strong>Licencia y Garantía:</strong> Distribuido bajo <strong>Licencia MIT</strong> <em>"TAL CUAL"</em> (<em>AS IS</em>), sin garantías expresas ni implícitas.</li>
+        </ul>
+      </details>
+    </footer>
+  </div>
+
+  <!-- SVG LIGHTBOX MODAL -->
+  <div id="svg-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modal-title">Diagram Inspection</strong>
+        <button id="modal-close" class="modal-close" type="button">Close [Esc]</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <div class="modal-foot" id="modal-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    const DASHBOARD_DATA = {
+      case01: {
+        verifHeaders: [
+          "Parameter (SI / NOM-008-SE-2021)",
+          "1. Analytical (Shigley / Juvinall)",
+          "2. Linear Elastic FEA (C3D10)",
+          "3. Nonlinear Contact + Preload FEA",
+          "Modeling Notes"
+        ],
+        verifRows: [
+          ["Bolt stiffness k_b", "403.923 MN/m", "394.320 MN/m (-2.38%)", "Implicit in 3D assembly", "Stepped shank (d=10, d_t,eq=8.594 mm)"],
+          ["Member stiffness k_m", "1,813.239 MN/m (Rotscher 30°)", "1,633.193 MN/m (-9.93%)", "SURFACE TO SURFACE contact", "60×60 mm plates, Ø11 mm bore, μ=0.15"],
+          ["Initial preload F_i (P=0)", "19,836.0 N", "Not included", "19,837.3 N (+0.01%)", "Calibrated thermal contraction (ΔT = -243.79 °C)"],
+          ["Effective stiffness factor C", "0.18218", "0.19448 (+6.75%)", "0.01111 (at 4.5 kN)", "Distributed plate loading lowers C (VDI 2230)"],
+          ["Bolt load F_b (P=4.5 kN)", "20,655.8 N", "Only P: 4,500 N", "19,887.3 N", "Preload shields bolt from service load"],
+          ["Clamping force F_m (P=4.5 kN)", "16,155.8 N", "—", "15,387.3 N", "Integrated normal contact force at z = 18 mm"],
+          ["Thread stress (preload P=0)", "342.00 MPa", "—", "346.07 MPa (+1.19%)", "Equivalent tensile area away from fillet"],
+          ["Thread stress (P=4.5 kN)", "356.13 MPa (with F_i)", "76.93 MPa (no F_i)", "346.93 MPa (with F_i)", "Well below S_p = 380 MPa"],
+          ["Thread stress (P=18 kN, 4×)", "310.34 MPa (no F_i)", "307.72 MPa (no F_i)", "357.16 MPa (with F_i)", "Still below S_p = 380 MPa at 4× overload"],
+          ["Joint separation (F_m → 0)", "P_sep = 24.25 kN", "—", "P ≈ 22.5 kN (F_m = 70.1 N)", "At 27 kN: F_m = 6.1 N, F_b = 27.01 kN"]
+        ],
+        svgs: [
+          { src: "assets/case01/section_view.svg", title: "Parametric Sectioned View", caption: "ISO 4014 M10×1.5×50 mm bolt, ISO 7089 washers, ISO 4032 nut, and clamped AISI 1020 plates." },
+          { src: "assets/case01/pressure_cone.svg", title: "Rotscher Pressure-Cone Model (α = 30°)", caption: "Symmetric frusta geometry across the 36.0 mm grip length." },
+          { src: "assets/case01/joint_load_curve.svg", title: "Joint Force vs. External Load Curve", caption: "Nonlinear contact FEA separation sweep from P = 0 to P = 27 kN." }
+        ],
+        isoHeaders: ["ISO Thread", "Class", "A_t (mm²)", "S_p (MPa)", "F_i (kN)", "T (N·m)", "n_stat", "n_p", "n_0", "Mass (g)", "Status & Engineering Rationale"],
+        isoRows: [
+          ["M6x1.0", "4.6", "20.1", "225", "4.07", "4.9", "1.00", "0.96", "1.05", "16.3", "REJECTED — Insufficient proof area (At=20.1 < At_req=80.0 mm², n=1.00 < 4.0)"],
+          ["M6x1.0", "5.8", "20.1", "380", "6.87", "8.2", "1.70", "1.02", "1.77", "16.3", "REJECTED — Insufficient proof area (At=20.1 < At_req=47.4 mm², n=1.70 < 4.0)"],
+          ["M6x1.0", "8.8", "20.1", "600", "10.85", "13.0", "2.68", "1.05", "2.80", "16.3", "REJECTED — Insufficient proof area (At=20.1 < At_req=30.0 mm², n=2.68 < 4.0)"],
+          ["M6x1.0", "10.9", "20.1", "830", "15.01", "18.0", "3.71", "1.07", "3.87", "16.3", "REJECTED — Insufficient proof area (At=20.1 < At_req=21.7 mm², n=3.71 < 4.0)"],
+          ["M8x1.25", "4.6", "36.6", "225", "7.41", "11.9", "1.83", "1.01", "1.96", "31.0", "REJECTED — Insufficient proof area (At=36.6 < At_req=80.0 mm², n=1.83 < 4.0)"],
+          ["M8x1.25", "5.8", "36.6", "380", "12.52", "20.0", "3.09", "1.05", "3.32", "31.0", "REJECTED — Insufficient proof area (At=36.6 < At_req=47.4 mm², n=3.09 < 4.0)"],
+          ["M8x1.25", "8.8", "36.6", "600", "19.76", "31.6", "4.88", "1.07", "5.24", "31.0", "PASSED — Compact high-strength alternative (class 8.8, higher unit cost than class 5.8)"],
+          ["M8x1.25", "10.9", "36.6", "830", "27.34", "43.7", "6.75", "1.08", "7.24", "31.0", "PASSED — Compact high-strength alternative (class 10.9, higher unit cost than class 5.8)"],
+          ["M10x1.5", "4.6", "58.0", "225", "11.74", "23.5", "2.90", "1.04", "3.19", "55.8", "REJECTED — Insufficient proof area (At=58.0 < At_req=80.0 mm², n=2.90 < 4.0)"],
+          ["M10x1.5", "5.8", "58.0", "380", "19.84", "39.7", "4.90", "1.07", "5.39", "55.8", "OPTIMAL RECOMMENDED — Minimum diameter/mass in economical class 5.8 (n_stat=4.90, n_0=5.39)"],
+          ["M10x1.5", "8.8", "58.0", "600", "31.32", "62.6", "7.73", "1.08", "8.51", "55.8", "PASSED — Over-specified strength (class 8.8 unnecessary for static load)"],
+          ["M10x1.5", "10.9", "58.0", "830", "43.33", "86.7", "10.70", "1.09", "11.77", "55.8", "PASSED — Over-specified strength (class 10.9 unnecessary for static load)"],
+          ["M12x1.75", "4.6", "84.3", "225", "17.07", "41.0", "4.21", "1.06", "4.73", "87.8", "PASSED — Oversized in diameter and mass (87.8 g vs. 55.8 g)"],
+          ["M12x1.75", "5.8", "84.3", "380", "28.83", "69.2", "7.12", "1.08", "7.99", "87.8", "PASSED — Oversized in diameter and mass (87.8 g vs. 55.8 g)"],
+          ["M12x1.75", "8.8", "84.3", "600", "45.52", "109.3", "11.24", "1.09", "12.62", "87.8", "PASSED — Oversized in diameter and mass (87.8 g vs. 55.8 g)"],
+          ["M12x1.75", "10.9", "84.3", "830", "62.97", "151.1", "15.55", "1.10", "17.46", "87.8", "PASSED — Oversized in diameter and mass (87.8 g vs. 55.8 g)"],
+          ["M14x2.0", "4.6", "115.0", "225", "23.29", "65.2", "5.75", "1.07", "6.54", "127.2", "PASSED — Oversized in diameter and mass (127.2 g vs. 55.8 g)"],
+          ["M14x2.0", "5.8", "115.0", "380", "39.33", "110.1", "9.71", "1.09", "11.05", "127.2", "PASSED — Oversized in diameter and mass (127.2 g vs. 55.8 g)"],
+          ["M14x2.0", "8.8", "115.0", "600", "62.10", "173.9", "15.33", "1.09", "17.44", "127.2", "PASSED — Oversized in diameter and mass (127.2 g vs. 55.8 g)"],
+          ["M14x2.0", "10.9", "115.0", "830", "85.91", "240.5", "21.21", "1.10", "24.13", "127.2", "PASSED — Oversized in diameter and mass (127.2 g vs. 55.8 g)"],
+          ["M16x2.0", "4.6", "157.0", "225", "31.79", "101.7", "7.85", "1.08", "9.10", "182.8", "PASSED — Oversized in diameter and mass (182.8 g vs. 55.8 g)"],
+          ["M16x2.0", "5.8", "157.0", "380", "53.69", "171.8", "13.26", "1.09", "15.37", "182.8", "PASSED — Oversized in diameter and mass (182.8 g vs. 55.8 g)"],
+          ["M16x2.0", "8.8", "157.0", "600", "84.78", "271.3", "20.93", "1.10", "24.26", "182.8", "PASSED — Oversized in diameter and mass (182.8 g vs. 55.8 g)"],
+          ["M16x2.0", "10.9", "157.0", "830", "117.28", "375.3", "28.96", "1.10", "33.56", "182.8", "PASSED — Oversized in diameter and mass (182.8 g vs. 55.8 g)"],
+          ["M20x2.5", "4.6", "245.0", "225", "49.61", "198.5", "12.25", "1.09", "14.54", "322.4", "PASSED — Oversized in diameter and mass (322.4 g vs. 55.8 g)"],
+          ["M20x2.5", "5.8", "245.0", "380", "83.79", "335.2", "20.69", "1.10", "24.55", "322.4", "PASSED — Oversized in diameter and mass (322.4 g vs. 55.8 g)"],
+          ["M20x2.5", "8.8", "245.0", "600", "132.30", "529.2", "32.67", "1.10", "38.77", "322.4", "PASSED — Oversized in diameter and mass (322.4 g vs. 55.8 g)"],
+          ["M20x2.5", "10.9", "245.0", "830", "183.01", "732.1", "45.19", "1.10", "53.63", "322.4", "PASSED — Oversized in diameter and mass (322.4 g vs. 55.8 g)"],
+          ["M24x3.0", "4.6", "353.0", "225", "71.48", "343.1", "17.65", "1.09", "21.16", "536.1", "PASSED — Oversized in diameter and mass (536.1 g vs. 55.8 g)"],
+          ["M24x3.0", "5.8", "353.0", "380", "120.73", "579.5", "29.81", "1.10", "35.74", "536.1", "PASSED — Oversized in diameter and mass (536.1 g vs. 55.8 g)"],
+          ["M24x3.0", "8.8", "353.0", "600", "190.62", "915.0", "47.07", "1.10", "56.44", "536.1", "PASSED — Oversized in diameter and mass (536.1 g vs. 55.8 g)"],
+          ["M24x3.0", "10.9", "353.0", "830", "263.69", "1265.7", "65.11", "1.11", "78.07", "536.1", "PASSED — Oversized in diameter and mass (536.1 g vs. 55.8 g)"]
+        ]
+      },
+
+      case02: {
+        verifHeaders: [
+          "Metric",
+          "1. Analytical (Mode A / Mode B)",
+          "2. Linear Elastic FEA (C3D10)",
+          "3A. Contact FEA μ = 0.40 (Friction)",
+          "3B. Contact FEA μ = 0.01 (Slip)"
+        ],
+        verifRows: [
+          ["Critical bolt", "D_R", "D_R", "D_R", "D_R"],
+          ["Total preload (3 bolts)", "242.55 kN (0.55 S_p A_t)", "Not included", "242.54 kN (ΔT = -177.2 °C)", "242.54 kN (ΔT = -178.8 °C)"],
+          ["Wall normal clamping", "—", "—", "243.02 kN", "244.15 kN"],
+          ["Bracket tip deflection", "Rigid bracket", "0.524 mm", "0.408 mm", "0.505 mm (+23.8% from slip)"],
+          ["Mean VM in D_R", "26.1 MPa (no F_i)", "106.93 MPa (no F_i)", "230.52 MPa (with F_i)", "251.21 MPa (+9.0% from shear)"],
+          ["Peak VM in D_R", "—", "194.86 MPa", "355.34 MPa", "393.41 MPa (+10.7% from shear)"],
+          ["Mean VM in D_L", "23.2 MPa (no F_i)", "29.30 MPa", "227.66 MPa", "228.99 MPa"],
+          ["Mean VM in E", "19.6 MPa (no F_i)", "78.25 MPa", "220.25 MPa", "234.33 MPa (+6.4% from shear)"]
+        ],
+        svgs: [
+          { src: "assets/case02/bracket_fbd_section.svg", title: "Free-Body Elevation (Mode A: Pivot & Tension)", caption: "Triangular 3-bolt group pivoting about edge A (y = 0 mm) under P = 24.0 kN." },
+          { src: "assets/case02/eccentric_shear_vectors.svg", title: "Eccentric Shear Vector Diagram (Mode B)", caption: "Constructive addition of direct and torsional shear at critical bolt D_R." }
+        ],
+        isoHeaders: ["ISO Thread", "Class", "A_t (mm²)", "A_d (mm²)", "S_p (MPa)", "F_fric (kN)", "Mode A (Friction)", "σ_e VM (MPa)", "Mode B (Eccentric Shear)"],
+        isoRows: [
+          ["M10x1.5", "5.8", "58.0", "78.5", "380", "14.5", "REJECTED (σ=1505 > Sp=380 MPa)", "2113.0", "REJECTED (σ_e=2113 > Sp=380 MPa)"],
+          ["M10x1.5", "8.8", "58.0", "78.5", "600", "23.0", "REJECTED (σ=1505 > Sp=600 MPa)", "2113.0", "REJECTED (σ_e=2113 > Sp=600 MPa)"],
+          ["M10x1.5", "9.8", "58.0", "78.5", "650", "24.9", "REJECTED (σ=1505 > Sp=650 MPa)", "2113.0", "REJECTED (σ_e=2113 > Sp=650 MPa)"],
+          ["M10x1.5", "10.9", "58.0", "78.5", "830", "31.8", "REJECTED (σ=1505 > Sp=830 MPa)", "2113.0", "REJECTED (σ_e=2113 > Sp=830 MPa)"],
+          ["M12x1.75", "5.8", "84.3", "113.1", "380", "21.1", "REJECTED (σ=1035 > Sp=380 MPa)", "1467.4", "REJECTED (σ_e=1467 > Sp=380 MPa)"],
+          ["M12x1.75", "8.8", "84.3", "113.1", "600", "33.4", "REJECTED (σ=1035 > Sp=600 MPa)", "1467.4", "REJECTED (σ_e=1467 > Sp=600 MPa)"],
+          ["M12x1.75", "9.8", "84.3", "113.1", "650", "36.2", "REJECTED (σ=1035 > Sp=650 MPa)", "1467.4", "REJECTED (σ_e=1467 > Sp=650 MPa)"],
+          ["M12x1.75", "10.9", "84.3", "113.1", "830", "46.2", "REJECTED (σ=1035 > Sp=830 MPa)", "1467.4", "REJECTED (σ_e=1467 > Sp=830 MPa)"],
+          ["M14x2.0", "5.8", "115.0", "153.9", "380", "28.8", "REJECTED (σ=759 > Sp=380 MPa)", "1078.1", "REJECTED (σ_e=1078 > Sp=380 MPa)"],
+          ["M14x2.0", "8.8", "115.0", "153.9", "600", "45.5", "REJECTED (σ=759 > Sp=600 MPa)", "1078.1", "REJECTED (σ_e=1078 > Sp=600 MPa)"],
+          ["M14x2.0", "9.8", "115.0", "153.9", "650", "49.3", "REJECTED (σ=759 > Sp=650 MPa)", "1078.1", "REJECTED (σ_e=1078 > Sp=650 MPa)"],
+          ["M14x2.0", "10.9", "115.0", "153.9", "830", "63.0", "PASSED", "1078.1", "REJECTED (σ_e=1078 > Sp=830 MPa)"],
+          ["M16x2.0", "5.8", "157.0", "201.1", "380", "39.4", "REJECTED (σ=556 > Sp=380 MPa)", "825.4", "REJECTED (σ_e=825 > Sp=380 MPa)"],
+          ["M16x2.0", "8.8", "157.0", "201.1", "600", "62.2", "PASSED", "825.4", "REJECTED (σ_e=825 > Sp=600 MPa)"],
+          ["M16x2.0", "9.8", "157.0", "201.1", "650", "67.4", "PASSED", "825.4", "REJECTED (σ_e=825 > Sp=650 MPa)"],
+          ["M16x2.0", "10.9", "157.0", "201.1", "830", "86.0", "PASSED", "825.4", "PASSED"],
+          ["M20x2.5", "5.8", "245.0", "314.2", "380", "61.4", "PASSED", "528.3", "REJECTED (σ_e=528 > Sp=380 MPa)"],
+          ["M20x2.5", "8.8", "245.0", "314.2", "600", "97.0", "PASSED", "528.3", "PASSED"],
+          ["M20x2.5", "10.9", "245.0", "314.2", "830", "134.2", "PASSED", "528.3", "PASSED"],
+          ["M24x3.0", "5.8", "353.0", "452.4", "380", "88.5", "PASSED", "366.8", "PASSED"],
+          ["M24x3.0", "8.8", "353.0", "452.4", "600", "139.8", "PASSED", "366.8", "PASSED"],
+          ["M24x3.0", "10.9", "353.0", "452.4", "830", "193.4", "PASSED", "366.8", "PASSED"]
+        ]
+      },
+
+      case03: {
+        verifHeaders: [
+          "Parameter (SI / NOM-008-SE-2021)",
+          "1. Analytical (Shigley / Juvinall)",
+          "2. Linear Elastic FEA (C3D10)",
+          "3A. Contact FEA Metal-to-Metal",
+          "3B. Contact FEA Soft Gasket"
+        ],
+        verifRows: [
+          ["Bolt stiffness k_b", "467.06 MN/m", "376.15 MN/m", "Implicit in 3D bolt", "Implicit in 3D bolt"],
+          ["Member stiffness k_m", "1,553.46 MN/m (Rotscher 30°)", "1,713.24 MN/m (+10.3%)", "Multi-material SURFACE TO SURFACE", "E_gasket = 500 MPa layer"],
+          ["Initial preload F_i (P=0)", "37,935.0 N (0.75 S_p A_t)", "Not included", "37,941.2 N (ΔT = -335.0 °C)", "37,931.7 N (ΔT = -383.9 °C)"],
+          ["Effective stiffness ratio C", "0.2312 (Metal) / 0.6098 (Gasket)", "0.1800 (Linear)", "0.01314 (VDI 2230 loading-plane)", "0.10461 (8.0× jump vs. 3A)"],
+          ["Min clamping force F_m,min", "27,062.2 N", "—", "23,989.8 N", "25,273.4 N"],
+          ["Max bolt load F_b,max", "41,203.0 N", "Only P: 14,137 N", "38,127.0 N", "39,410.5 N"],
+          ["Thread stress σ_min (P=0)", "450.00 MPa", "0.00 MPa", "446.73 MPa (-0.7%)", "446.30 MPa (-0.8%)"],
+          ["Alternating stress σ_a", "19.38 MPa (Metal) / 83.85 MPa (K_i=0)", "83.20 MPa (Unpreloaded, -0.8%)", "1.10 MPa", "8.80 MPa (8.0× jump vs. 3A)"],
+          ["Goodman fatigue factor n_f", "2.64 (Metal) / 1.00 (Gasket)", "1.33 (Analytical K_i=0)", "46.79", "5.86 (8.0× drop vs. 3A)"]
+        ],
+        svgs: [
+          { src: "assets/case03/flange_section_view.svg", title: "Multi-Material Flange Cross-Section & Rotscher Cones", caption: "AISI 1020 cover + ASTM A48 G25 cast iron flange + ISO 7089 washers." },
+          { src: "assets/case03/goodman_diagram.svg", title: "Haigh Fatigue Diagram (Goodman / Gerber / ASME / Langer)", caption: "Operating point (σ_m = 469.38 MPa, σ_a = 19.38 MPa) vs. failure envelopes." },
+          { src: "assets/case03/preload_fatigue_sweep.svg", title: "Preload Ratio (K_i) Sensitivity & Gasket Collapse", caption: "Effect of preload K_i and soft compressed-fiber gasket on fatigue margin n_f." }
+        ],
+        isoHeaders: ["Thread (ISO 261)", "Class", "C", "F_i (kN)", "σ_a (MPa)", "n_f (Goodman)", "n_f (Gerber)", "n_f (ASME)", "n_p", "n_0", "Status"],
+        isoRows: [
+          ["M8x1.25", "4.6", "0.1946", "6.18", "37.58", "0.89", "1.28", "0.83", "0.92", "0.54", "REJECTED — Flange separation risk (n_0=0.54 < 2.0)"],
+          ["M8x1.25", "5.8", "0.1946", "10.43", "37.58", "0.91", "1.36", "1.17", "1.06", "0.92", "REJECTED — Flange separation risk (n_0=0.92 < 2.0)"],
+          ["M8x1.25", "8.8", "0.1946", "16.47", "37.58", "1.36", "2.05", "1.75", "1.14", "1.45", "REJECTED — Flange separation risk (n_0=1.45 < 2.0)"],
+          ["M8x1.25", "9.8", "0.1946", "17.84", "37.58", "1.48", "2.23", "1.90", "1.16", "1.57", "REJECTED — Flange separation risk (n_0=1.57 < 2.0)"],
+          ["M8x1.25", "10.9", "0.1946", "22.78", "37.58", "1.50", "2.31", "2.26", "1.19", "2.00", "REJECTED — Insufficient Goodman fatigue margin (n_f=1.50 < 2.0)"],
+          ["M8x1.25", "12.9", "0.1946", "26.63", "37.58", "1.77", "2.72", "2.64", "1.21", "2.34", "REJECTED — Insufficient Goodman fatigue margin (n_f=1.77 < 2.0)"],
+          ["M10x1.5", "4.6", "0.2189", "9.79", "26.68", "1.26", "1.80", "1.17", "1.01", "0.89", "REJECTED — Flange separation risk (n_0=0.89 < 2.0)"],
+          ["M10x1.5", "5.8", "0.2189", "16.53", "26.68", "1.27", "1.92", "1.65", "1.12", "1.50", "REJECTED — Flange separation risk (n_0=1.50 < 2.0)"],
+          ["M10x1.5", "8.8", "0.2189", "26.10", "26.68", "1.92", "2.89", "2.47", "1.19", "2.36", "REJECTED — Insufficient Goodman fatigue margin (n_f=1.92 < 2.0)"],
+          ["M10x1.5", "9.8", "0.2189", "28.27", "26.68", "2.08", "3.13", "2.68", "1.20", "2.56", "PASSED — Compact high-strength alternative (class 9.8)"],
+          ["M10x1.5", "10.9", "0.2189", "36.10", "26.68", "2.11", "3.25", "3.18", "1.23", "3.27", "PASSED — Compact high-strength alternative (class 10.9)"],
+          ["M10x1.5", "12.9", "0.2189", "42.20", "26.68", "2.49", "3.83", "3.72", "1.24", "3.82", "PASSED — Compact high-strength alternative (class 12.9)"],
+          ["M12x1.75", "4.6", "0.2312", "14.23", "19.38", "1.73", "2.48", "1.61", "1.08", "1.31", "REJECTED — Flange separation risk (n_0=1.31 < 2.0)"],
+          ["M12x1.75", "5.8", "0.2312", "24.03", "19.38", "1.75", "2.64", "2.27", "1.17", "2.21", "REJECTED — Insufficient Goodman fatigue margin (n_f=1.75 < 2.0)"],
+          ["M12x1.75", "8.8", "0.2312", "37.94", "19.38", "2.64", "3.97", "3.40", "1.23", "3.49", "OPTIMAL RECOMMENDED — Minimum diameter in standard fatigue class 8.8 (n_f=2.64, n_p=1.23, n_0=3.49)"],
+          ["M12x1.75", "9.8", "0.2312", "41.10", "19.38", "2.86", "4.31", "3.69", "1.24", "3.78", "PASSED — Over-specified strength (class 9.8)"],
+          ["M12x1.75", "10.9", "0.2312", "52.48", "19.38", "2.90", "4.47", "4.37", "1.26", "4.83", "PASSED — Over-specified strength (class 10.9)"],
+          ["M12x1.75", "12.9", "0.2312", "61.33", "19.38", "3.42", "5.27", "5.13", "1.27", "5.64", "PASSED — Over-specified strength (class 12.9)"],
+          ["M14x2.0", "4.6", "0.2524", "19.41", "15.51", "2.17", "3.10", "2.01", "1.13", "1.84", "REJECTED — Flange separation risk (n_0=1.84 < 2.0)"],
+          ["M14x2.0", "5.8", "0.2524", "32.77", "15.51", "2.19", "3.30", "2.84", "1.20", "3.10", "PASSED — Oversized in diameter and mass (138.3 g vs. 91.9 g)"],
+          ["M14x2.0", "8.8", "0.2524", "51.75", "15.51", "3.30", "4.96", "4.25", "1.25", "4.90", "PASSED — Oversized in diameter and mass (138.3 g vs. 91.9 g)"],
+          ["M14x2.0", "9.8", "0.2524", "56.06", "15.51", "3.58", "5.39", "4.61", "1.25", "5.30", "PASSED — Oversized in diameter and mass (138.3 g vs. 91.9 g)"],
+          ["M14x2.0", "10.9", "0.2524", "71.59", "15.51", "3.63", "5.59", "5.47", "1.27", "6.77", "PASSED — Oversized in diameter and mass (138.3 g vs. 91.9 g)"],
+          ["M14x2.0", "12.9", "0.2524", "83.66", "15.51", "4.28", "6.58", "6.40", "1.28", "7.92", "PASSED — Oversized in diameter and mass (138.3 g vs. 91.9 g)"],
+          ["M16x2.0", "4.6", "0.2622", "26.49", "11.80", "2.85", "4.07", "2.64", "1.17", "2.54", "REJECTED — Insufficient Langer proof margin (n_p=1.17 < 1.20)"],
+          ["M16x2.0", "5.8", "0.2622", "44.74", "11.80", "2.88", "4.34", "3.73", "1.23", "4.29", "PASSED — Oversized in diameter and mass (190.1 g vs. 91.9 g)"],
+          ["M16x2.0", "8.8", "0.2622", "70.65", "11.80", "4.33", "6.52", "5.58", "1.27", "6.77", "PASSED — Oversized in diameter and mass (190.1 g vs. 91.9 g)"],
+          ["M16x2.0", "9.8", "0.2622", "76.54", "11.80", "4.70", "7.08", "6.05", "1.27", "7.34", "PASSED — Oversized in diameter and mass (190.1 g vs. 91.9 g)"],
+          ["M16x2.0", "10.9", "0.2622", "97.73", "11.80", "4.77", "7.34", "7.18", "1.28", "9.37", "PASSED — Oversized in diameter and mass (190.1 g vs. 91.9 g)"],
+          ["M16x2.0", "12.9", "0.2622", "114.22", "11.80", "5.62", "8.65", "8.42", "1.29", "10.95", "PASSED — Oversized in diameter and mass (190.1 g vs. 91.9 g)"]
+        ]
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatBadge(text) {
+      if (text.includes("OPTIMAL")) {
+        return `<span class="badge badge-optimal">★ OPTIMAL</span> ${escapeHtml(text)}`;
+      }
+      if (text.startsWith("PASSED")) {
+        return `<span class="badge badge-pass">✓ PASSED</span> ${escapeHtml(text.replace(/^PASSED\s*[—-]?\s*/, ""))}`;
+      }
+      if (text.startsWith("REJECTED")) {
+        return `<span class="badge badge-reject">✕ REJECTED</span> ${escapeHtml(text.replace(/^REJECTED\s*[—-]?\s*/, ""))}`;
+      }
+      return escapeHtml(text);
+    }
+
+    function renderVerifTable(tableId, headers, rows) {
+      const el = document.getElementById(tableId);
+      const thead = `<thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>`;
+      const tbody = `<tbody>${rows.map(r => `<tr>${r.map((cell, idx) => `<td class="${idx > 0 && idx < r.length - 1 ? "mono" : ""}">${idx === 0 ? `<strong>${escapeHtml(cell)}</strong>` : escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+      el.innerHTML = thead + tbody;
+    }
+
+    function renderSvgGallery(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(item => `
+        <div class="svg-card" data-src="${escapeHtml(item.src)}" data-title="${escapeHtml(item.title)}" data-caption="${escapeHtml(item.caption)}" tabindex="0" role="button">
+          <div class="svg-card-head">
+            <span>${escapeHtml(item.title)}</span>
+            <span class="svg-zoom-hint">Inspect SVG ↗</span>
+          </div>
+          <div class="svg-frame">
+            <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+          </div>
+          <div class="svg-caption">${escapeHtml(item.caption)}</div>
+        </div>
+      `).join("");
+    }
+
+    const filterState = {
+      c01: { status: "all", query: "" },
+      c02: { status: "all", query: "" },
+      c03: { status: "all", query: "" }
+    };
+
+    function rowMatchesFilter(caseKey, row) {
+      const st = filterState[caseKey];
+      const statusCol = row[row.length - 1];
+      if (st.status === "optimal" && !statusCol.includes("OPTIMAL")) return false;
+      if (st.status === "passed" && !(statusCol.startsWith("PASSED") || statusCol.includes("OPTIMAL"))) return false;
+      if (st.status === "rejected" && !statusCol.startsWith("REJECTED")) return false;
+      if (st.query) {
+        const q = st.query.toLowerCase();
+        return row.some(cell => cell.toLowerCase().includes(q));
+      }
+      return true;
+    }
+
+    function renderIsoTable(caseKey, tableId, dataObj) {
+      const el = document.getElementById(tableId);
+      const thead = `<thead><tr>${dataObj.isoHeaders.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>`;
+      const filtered = dataObj.isoRows.filter(r => rowMatchesFilter(caseKey, r));
+      const tbody = filtered.length
+        ? `<tbody>${filtered.map(r => {
+            const last = r[r.length - 1];
+            const isOptimal = last.includes("OPTIMAL");
+            return `<tr class="${isOptimal ? "row-optimal" : ""}">${r.map((cell, idx) => {
+              if (idx === 0) return `<td class="mono"><strong>${escapeHtml(cell)}</strong></td>`;
+              if (idx === r.length - 1) return `<td>${formatBadge(cell)}</td>`;
+              if (caseKey === "c02" && idx === 6) return `<td>${formatBadge(cell)}</td>`;
+              return `<td class="num">${escapeHtml(cell)}</td>`;
+            }).join("")}</tr>`;
+          }).join("")}</tbody>`
+        : `<tbody><tr><td colspan="${dataObj.isoHeaders.length}" style="text-align:center;color:var(--neutral-muted);">No matching ISO candidates.</td></tr></tbody>`;
+      el.innerHTML = thead + tbody;
+    }
+
+    function activateTab(tabKey) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabKey;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `tab-${tabKey}`);
+      });
+    }
+
+    // Initialize tables & galleries
+    renderVerifTable("c01-verif-table", DASHBOARD_DATA.case01.verifHeaders, DASHBOARD_DATA.case01.verifRows);
+    renderVerifTable("c02-verif-table", DASHBOARD_DATA.case02.verifHeaders, DASHBOARD_DATA.case02.verifRows);
+    renderVerifTable("c03-verif-table", DASHBOARD_DATA.case03.verifHeaders, DASHBOARD_DATA.case03.verifRows);
+
+    renderSvgGallery("c01-svgs", DASHBOARD_DATA.case01.svgs);
+    renderSvgGallery("c02-svgs", DASHBOARD_DATA.case02.svgs);
+    renderSvgGallery("c03-svgs", DASHBOARD_DATA.case03.svgs);
+
+    renderIsoTable("c01", "c01-iso-table", DASHBOARD_DATA.case01);
+    renderIsoTable("c02", "c02-iso-table", DASHBOARD_DATA.case02);
+    renderIsoTable("c03", "c03-iso-table", DASHBOARD_DATA.case03);
+
+    // Tab listeners
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activateTab(btn.dataset.jump);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Filter pill listeners
+    document.querySelectorAll(".filter-pills").forEach(group => {
+      const target = group.dataset.target;
+      group.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          group.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          filterState[target].status = btn.dataset.filter;
+          const map = { c01: "case01", c02: "case02", c03: "case03" };
+          renderIsoTable(target, `${target}-iso-table`, DASHBOARD_DATA[map[target]]);
+        });
+      });
+    });
+
+    // Search input listeners
+    document.querySelectorAll(".search-input").forEach(inp => {
+      const target = inp.dataset.search;
+      inp.addEventListener("input", () => {
+        filterState[target].query = inp.value.trim();
+        const map = { c01: "case01", c02: "case02", c03: "case03" };
+        renderIsoTable(target, `${target}-iso-table`, DASHBOARD_DATA[map[target]]);
+      });
+    });
+
+    // Modal Lightbox
+    const modal = document.getElementById("svg-modal");
+    const modalImg = document.getElementById("modal-img");
+    const modalTitle = document.getElementById("modal-title");
+    const modalCaption = document.getElementById("modal-caption");
+    const modalClose = document.getElementById("modal-close");
+
+    function openModal(card) {
+      modalImg.src = card.dataset.src;
+      modalImg.alt = card.dataset.title;
+      modalTitle.textContent = card.dataset.title;
+      modalCaption.textContent = card.dataset.caption;
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modalImg.src = "";
+    }
+
+    document.addEventListener("click", e => {
+      const card = e.target.closest(".svg-card");
+      if (card) openModal(card);
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      if ((e.key === "Enter" || e.key === " ") && document.activeElement?.classList.contains("svg-card")) {
+        e.preventDefault();
+        openModal(document.activeElement);
+      }
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", e => {
+      if (e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>

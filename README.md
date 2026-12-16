@@ -2,6 +2,9 @@
 
 [![CI — Benchmarks & CIELAB Audit](https://github.com/CarlosHoyosV/bolted-joint-design-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/CarlosHoyosV/bolted-joint-design-engine/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A.svg)](LICENSE)
+[![Dashboard](https://img.shields.io/badge/Dashboard-GitHub_Pages-0284C7.svg)](https://carloshoyosv.github.io/bolted-joint-design-engine/)
+
+**Interactive Dashboard:** [GitHub Pages (`/docs`)](https://carloshoyosv.github.io/bolted-joint-design-engine/) · Local static entrypoint: [`docs/index.html`](./docs/index.html)
 
 **Author:** Carlos Hoyos (`@CarlosHoyosV`)  
 **Unit System:** SI / **NOM-008-SE-2021** ($\text{mm}$, $\text{N}$, $\text{kN}$, $\text{MPa}$, $\text{GPa}$, $\text{N}\cdot\text{m}$, $\text{g}$)  
